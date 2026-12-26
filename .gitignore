@@ -1,0 +1,4 @@
+# 只供本地使用，含本机路径
+HANDOFF.md
+docs/superpowers/
+__pycache__/

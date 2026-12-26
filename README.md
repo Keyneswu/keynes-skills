@@ -1,0 +1,93 @@
+# keynes-skills
+
+我用 AI 时最烦的，是觉得自己问的问题不对、不够专业。专业知识不够，就写不出好的 prompt，也判断不了 AI 的答案对不对。AI 有时走在一条错误的路上，还会一直走下去。
+
+这里收的是我找来应对这些问题的 skill，**大多是别人写的**，每个都标了出处。
+
+想看我怎么把它们串起来用，读[我怎么用 AI 做一件事](workflow.md)。
+
+## 收录的 skill
+
+目前都在**试用中**：我觉得对路，但还没用够。
+
+### 探索：还说不清自己要什么
+
+| skill | 什么时候用 | 做什么 |
+|---|---|---|
+| [in-your-own-words](skills/explore/in-your-own-words/SKILL.md) | 聊了一阵，想确认 AI 和我在同一个频道上 | 让 AI 用自己的话说一遍：你想要什么，要解决什么问题 |
+| [reframe](skills/explore/reframe/SKILL.md) | 知道想做什么，但叫不出专业名字 | 教你 8–12 个专业词，附核实过的链接，再用这些词重写你的描述 |
+| [sharpen](skills/explore/sharpen/SKILL.md) | prompt 写好了，但觉得不够专业 | 补上专业人士会考虑、你没提到的，再重写 prompt。只改 prompt，不执行任务 |
+
+### 学习：为了做事，先弄懂
+
+| skill | 什么时候用 | 做什么 |
+|---|---|---|
+| [learn-by-task](skills/learn/learn-by-task/SKILL.md)（自己写的） | 要完成一个具体任务，但看不懂相关的代码或概念。不适合泛泛地学一个主题 | 只讲任务用得到的，简单的直接答，难的才分步讲。默认不考你 |
+
+### 开发：怕 AI 走错路
+
+| skill | 什么时候用 | 做什么 |
+|---|---|---|
+| [openspec-workflow](skills/dev/openspec-workflow/SKILL.md)（自己写的） | 要做一个新功能，想先说好做成什么样 | 用 [OpenSpec](https://github.com/Fission-AI/OpenSpec) 先写规格，再写代码。告诉你走到哪一步、该检查什么 |
+| [principle-attack-the-premise](skills/dev/principle-attack-the-premise/SKILL.md) | 同一个思路修了两次还不行 | 先写下并检验共同的前提，再决定怎么修 |
+| [arena](skills/dev/arena/SKILL.md) | 不想被第一版方案带着走 | 几个 AI 各做一版，选一版当底子，再吸收其他版本的长处 |
+| [interrogate](skills/dev/interrogate/SKILL.md) | 代码或方案做好了，不确定对不对 | 几个 AI 来挑错，只留下能跑出证据的问题 |
+| [hold-on](skills/dev/hold-on/SKILL.md)（自己写的） | AI 做得太快，我跟不上了 | 先停手，说清做了什么、为什么做、哪里可能走偏 |
+| [sleep-time](skills/dev/sleep-time/SKILL.md)（自己写的） | 要去睡觉，想让 AI 继续做 | 先把问题一次问完，再做到约定的地方，最后留一份交代 |
+| [swarm](skills/dev/swarm/SKILL.md) | 活很多，而且能分开做 | 分给多个 AI 并行做，最后汇总成一份报告 |
+
+arena、interrogate 和 swarm 会同时启动多个 AI，用量会明显增加，小事不值得用。几个 AI 意见一致，也不等于答案就对，还是要看证据。
+
+## 安装
+
+在 Claude Code 里运行：
+
+```text
+/plugin marketplace add Keyneswu/keynes-skills
+/plugin install keynes-skills@keynes-skills
+```
+
+learn-by-task 和 openspec-workflow 可以由 AI 按需启用，其他的都要自己输入命令才会运行，例如：
+
+```text
+/keynes-skills:reframe 我想做一个工具，能记住我问过 AI 什么，下次不用重新解释
+```
+
+## 我常用的其他 skill
+
+这些请到原作者那里安装：
+
+| skill | 我用来做什么 |
+|---|---|
+| [brainstorming](https://github.com/obra/superpowers/tree/main/skills/brainstorming)（superpowers） | 刚开始讨论一个问题时，先弄清要什么 |
+| [Council of High Intelligence](https://github.com/0xNyk/council-of-high-intelligence) | 让 AI 分头调研、一起讨论哪个方案更合理 |
+| [i-have-adhd](https://github.com/ayghri/i-have-adhd) | 让回答先说重点 |
+| [humanizer-zh](https://github.com/op7418/Humanizer-zh) | 去掉中文里的 AI 味 |
+| [impeccable](https://github.com/pbakaus/impeccable) | 做前端页面：设计、检查和打磨界面 |
+
+## 我用的 AI 工具
+
+| 工具 | 解决什么问题 |
+|---|---|
+| [Orca](tools/orca.md) | 订阅了好几家的 coding agent，要同时开很多个 IDE，对话和上下文很难管 |
+| [微信输入法](tools/wechat-input.md) | 跟 AI 讲需求要打很多字，还总是中英文混着说 |
+| [Grok Bot](tools/grok-bot.md) | 有些小事要一直惦记着，比如等电影票降价 |
+
+## 出处和更新
+
+learn-by-task、openspec-workflow、hold-on 和 sleep-time 是我自己写的，其余七个都来自 Lauren Tan（poteto）的 [pstack](https://github.com/cursor/plugins/tree/main/pstack)，MIT 许可证，原许可证放在各自的文件夹里。
+
+- **原样复制**：in-your-own-words、reframe、sharpen、principle-attack-the-premise。
+- **有改动**：arena、interrogate、swarm。原文是为 Cursor 写的，我改成了 Claude Code 能用的写法。
+
+具体版本和改动见 [sources.json](sources.json)。检查上游有没有更新：
+
+```bash
+python scripts/check-upstream.py
+```
+
+它只报告，不会改文件。
+
+## 许可证
+
+本仓库自己的内容使用 [MIT](LICENSE)，收录的 skill 遵循各自的许可证。

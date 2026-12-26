@@ -1,0 +1,79 @@
+[
+  {
+    "skill": "skills/explore/in-your-own-words/SKILL.md",
+    "author": "Lauren Tan (poteto)",
+    "license": "MIT",
+    "repo": "cursor/plugins",
+    "path": "pstack/skills/in-your-own-words/SKILL.md",
+    "commit": "dbf49813a39c1a5389c5e28cb8e4c1c2379e2454",
+    "blob": "4b2a476a9017863032c8dba9d12f0a2026943292",
+    "copied": "2026-12-26",
+    "changes": null
+  },
+  {
+    "skill": "skills/explore/reframe/SKILL.md",
+    "author": "Lauren Tan (poteto)",
+    "license": "MIT",
+    "repo": "cursor/plugins",
+    "path": "pstack/skills/reframe/SKILL.md",
+    "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+    "blob": "57a219851a939cfb1ee46ed74b20a5196a983539",
+    "copied": "2026-12-26",
+    "changes": null
+  },
+  {
+    "skill": "skills/explore/sharpen/SKILL.md",
+    "author": "Lauren Tan (poteto)",
+    "license": "MIT",
+    "repo": "cursor/plugins",
+    "path": "pstack/skills/sharpen/SKILL.md",
+    "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+    "blob": "2a03402b704012a626e9351b4db9c05cfd3afd20",
+    "copied": "2026-12-26",
+    "changes": null
+  },
+  {
+    "skill": "skills/dev/principle-attack-the-premise/SKILL.md",
+    "author": "Lauren Tan (poteto)",
+    "license": "MIT",
+    "repo": "cursor/plugins",
+    "path": "pstack/skills/principle-attack-the-premise/SKILL.md",
+    "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+    "blob": "5ee25b02e701ca3e304122248a412d2372ab097c",
+    "copied": "2026-12-26",
+    "changes": null
+  },
+  {
+    "skill": "skills/dev/arena/SKILL.md",
+    "author": "Lauren Tan (poteto)",
+    "license": "MIT",
+    "repo": "cursor/plugins",
+    "path": "pstack/skills/arena/SKILL.md",
+    "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+    "blob": "e908a7c6221cdb06d381b4621e265745955d4b2d",
+    "copied": "2026-12-26",
+    "changes": "改用 Claude Code 的模型和子 agent 写法；去掉对其他 pstack skill 的引用；评审改为另一个 Claude 模型，并要求说明可能有相同盲点。"
+  },
+  {
+    "skill": "skills/dev/interrogate/SKILL.md",
+    "author": "Lauren Tan (poteto)",
+    "license": "MIT",
+    "repo": "cursor/plugins",
+    "path": "pstack/skills/interrogate/SKILL.md",
+    "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+    "blob": "169f5b478f4cb53a4c5ab6046576034b4b07cfe8",
+    "copied": "2026-12-26",
+    "changes": "改用 Claude Code 的子 agent 写法；直接读取本仓库的 arena；去掉对其他 pstack skill 的引用。"
+  },
+  {
+    "skill": "skills/dev/swarm/SKILL.md",
+    "author": "Lauren Tan (poteto)",
+    "license": "MIT",
+    "repo": "cursor/plugins",
+    "path": "pstack/skills/swarm/SKILL.md",
+    "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+    "blob": "cf1deb77e2c7b83f9bda0551430ea166bf062977",
+    "copied": "2026-12-26",
+    "changes": "改用 Claude Code 的子 agent 写法；云端运行改为本机，需要隔离时用 worktree；默认使用当前会话的模型。"
+  }
+]

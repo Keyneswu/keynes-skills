@@ -1,0 +1,24 @@
+{
+  "name": "keynes-skills",
+  "version": "0.1.0",
+  "description": "精选的 AI skill：专业知识不够时，怎么把问题问对、把答案验证清楚。",
+  "author": {
+    "name": "Keyneswu",
+    "url": "https://github.com/Keyneswu"
+  },
+  "repository": "https://github.com/Keyneswu/keynes-skills",
+  "license": "MIT",
+  "skills": [
+    "./skills/explore/in-your-own-words",
+    "./skills/explore/reframe",
+    "./skills/explore/sharpen",
+    "./skills/learn/learn-by-task",
+    "./skills/dev/openspec-workflow",
+    "./skills/dev/principle-attack-the-premise",
+    "./skills/dev/arena",
+    "./skills/dev/interrogate",
+    "./skills/dev/swarm",
+    "./skills/dev/hold-on",
+    "./skills/dev/sleep-time"
+  ]
+}

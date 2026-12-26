@@ -1,0 +1,15 @@
+{
+  "name": "keynes-skills",
+  "owner": {
+    "name": "Keyneswu",
+    "url": "https://github.com/Keyneswu"
+  },
+  "description": "精选的 AI skill：专业知识不够时，怎么把问题问对、把答案验证清楚。",
+  "plugins": [
+    {
+      "name": "keynes-skills",
+      "source": "./",
+      "description": "精选的 AI skill：专业知识不够时，怎么把问题问对、把答案验证清楚。"
+    }
+  ]
+}
