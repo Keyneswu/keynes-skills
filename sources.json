@@ -75,5 +75,104 @@
     "blob": "cf1deb77e2c7b83f9bda0551430ea166bf062977",
     "copied": "2026-12-26",
     "changes": "改用 Claude Code 的子 agent 写法；云端运行改为本机，需要隔离时用 worktree；默认使用当前会话的模型。"
+  },
+  {
+    "skill": "skills/explore/prototype/SKILL.md",
+    "author": "Matt Pocock",
+    "license": "MIT",
+    "repo": "mattpocock/skills",
+    "path": "skills/engineering/prototype/SKILL.md",
+    "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+    "blob": "ef68f24204c3062ddf76c6450f7fa0713854f77d",
+    "copied": "2026-12-27",
+    "changes": null
+  },
+  {
+    "skill": "skills/explore/prototype/agents/openai.yaml",
+    "author": "Matt Pocock",
+    "license": "MIT",
+    "repo": "mattpocock/skills",
+    "path": "skills/engineering/prototype/agents/openai.yaml",
+    "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+    "blob": "1618b147965bc729b7bf3e8da5f130132067aadc",
+    "copied": "2026-12-27",
+    "changes": null
+  },
+  {
+    "skill": "skills/explore/prototype/LOGIC.md",
+    "author": "Matt Pocock",
+    "license": "MIT",
+    "repo": "mattpocock/skills",
+    "path": "skills/engineering/prototype/LOGIC.md",
+    "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+    "blob": "32be86a0a5d9928db84b3988e55f9debe476ab40",
+    "copied": "2026-12-27",
+    "changes": null
+  },
+  {
+    "skill": "skills/explore/prototype/UI.md",
+    "author": "Matt Pocock",
+    "license": "MIT",
+    "repo": "mattpocock/skills",
+    "path": "skills/engineering/prototype/UI.md",
+    "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+    "blob": "3977951663490882c2632b40695d9f59a2fe2408",
+    "copied": "2026-12-27",
+    "changes": null
+  },
+  {
+    "skill": "skills/explore/grilling/SKILL.md",
+    "author": "Matt Pocock",
+    "license": "MIT",
+    "repo": "mattpocock/skills",
+    "path": "skills/productivity/grilling/SKILL.md",
+    "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+    "blob": "bfbc297f16d840487f8682b91d40cd8004b1f8ce",
+    "copied": "2026-12-27",
+    "changes": null
+  },
+  {
+    "skill": "skills/explore/grilling/agents/openai.yaml",
+    "author": "Matt Pocock",
+    "license": "MIT",
+    "repo": "mattpocock/skills",
+    "path": "skills/productivity/grilling/agents/openai.yaml",
+    "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+    "blob": "ddbdb96139c0c1dfe6bca698f39d0465674b8a39",
+    "copied": "2026-12-27",
+    "changes": null
+  },
+  {
+    "skill": "skills/dev/diagnosing-bugs/SKILL.md",
+    "author": "Matt Pocock",
+    "license": "MIT",
+    "repo": "mattpocock/skills",
+    "path": "skills/engineering/diagnosing-bugs/SKILL.md",
+    "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+    "blob": "d039541ddd1c46e6ddbd662fe99d49b686fc5e12",
+    "copied": "2026-12-27",
+    "changes": null
+  },
+  {
+    "skill": "skills/dev/diagnosing-bugs/scripts/hitl-loop.template.sh",
+    "author": "Matt Pocock",
+    "license": "MIT",
+    "repo": "mattpocock/skills",
+    "path": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+    "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+    "blob": "243198464a8401a7ba1d63b3708fa43c3d067665",
+    "copied": "2026-12-27",
+    "changes": null
+  },
+  {
+    "skill": "skills/dev/diagnosing-bugs/agents/openai.yaml",
+    "author": "Matt Pocock",
+    "license": "MIT",
+    "repo": "mattpocock/skills",
+    "path": "skills/engineering/diagnosing-bugs/agents/openai.yaml",
+    "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+    "blob": "a13a755a77634ce61a649a3a0d905a66d3865b35",
+    "copied": "2026-12-27",
+    "changes": null
   }
 ]

@@ -12,6 +12,8 @@
     "./skills/explore/in-your-own-words",
     "./skills/explore/reframe",
     "./skills/explore/sharpen",
+    "./skills/explore/grilling",
+    "./skills/explore/prototype",
     "./skills/learn/learn-by-task",
     "./skills/dev/openspec-workflow",
     "./skills/dev/principle-attack-the-premise",
@@ -19,6 +21,8 @@
     "./skills/dev/interrogate",
     "./skills/dev/swarm",
     "./skills/dev/hold-on",
-    "./skills/dev/sleep-time"
+    "./skills/dev/sleep-time",
+    "./skills/dev/repo-checkup",
+    "./skills/dev/diagnosing-bugs"
   ]
 }
