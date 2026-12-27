@@ -16,6 +16,8 @@ Astro 7 纯静态输出，pnpm，普通 CSS，少量原生 JS。Cloudflare Worke
 
 ## Product Purpose
 
+网站名 Wait, What?（“我没看懂”）：看不懂就直接问，不装懂。仓库、域名和插件仍叫 keynes-skills。
+
 收集别人写好的 AI skill，并展示作者怎么把它们串起来做一件事。读者看完，应该知道自己卡在哪一步、该用哪个 skill、第一句话怎么说。
 
 ## Positioning

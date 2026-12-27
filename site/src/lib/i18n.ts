@@ -1,4 +1,6 @@
 export type Lang = 'zh' | 'en';
+/** 网站名，两种语言都用这个。仓库、域名和插件仍叫 keynes-skills。 */
+export const siteName = 'Wait, What?';
 export const langs: Lang[] = ['zh', 'en'];
 
 /** 中文在根路径，英文在 /en/。 */
