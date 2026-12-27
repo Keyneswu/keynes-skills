@@ -18,7 +18,8 @@ const here = (p: string) => (path === p ? 'page' : undefined);
     <link rel="canonical" href={new URL(url(lang, path), Astro.site)} />
     <link rel="alternate" hreflang="zh-CN" href={new URL(url('zh', path), Astro.site)} />
     <link rel="alternate" hreflang="en" href={new URL(url('en', path), Astro.site)} />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {lang === 'zh' && (
       <script is:inline define:vars={{ en: url('en', path) }}>
         // 中文页是默认地址：系统语言不是中文就去英文页。手动选过语言的听用户的；站内点过来的和搜索引擎不跳
