@@ -19,6 +19,18 @@ const here = (p: string) => (path === p ? 'page' : undefined);
     <link rel="alternate" hreflang="zh-CN" href={new URL(url('zh', path), Astro.site)} />
     <link rel="alternate" hreflang="en" href={new URL(url('en', path), Astro.site)} />
     <link rel="icon" href="data:," />
+    {lang === 'zh' && (
+      <script is:inline define:vars={{ en: url('en', path) }}>
+        // 中文页是默认地址：系统语言不是中文就去英文页。手动选过语言的听用户的；站内点过来的和搜索引擎不跳
+        (() => {
+          let saved = null;
+          try { saved = localStorage.getItem('lang'); } catch {}
+          const inside = document.referrer.startsWith(location.origin + '/');
+          if (inside || /bot|crawl|spider/i.test(navigator.userAgent)) return;
+          if (saved ? saved === 'en' : !/^zh/i.test(navigator.language)) location.replace(en + location.search + location.hash);
+        })();
+      </script>
+    )}
     <script is:inline>
       // 先定主题再显示页面，避免闪一下
       (() => {

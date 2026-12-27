@@ -25,6 +25,7 @@ const langLink = document.querySelector<HTMLAnchorElement>('.lang')!;
 langLink.addEventListener('click', () => {
   const i = heads.findLastIndex((h) => h.getBoundingClientRect().top < 160);
   langLink.hash = i >= 0 ? `s${i}` : '';
+  try { localStorage.setItem('lang', langLink.hreflang.startsWith('en') ? 'en' : 'zh'); } catch { /* 记不住就下次再按系统语言 */ }
 });
 
 // 代码块变成小窗口，带复制按钮，进入视野时逐字打出
