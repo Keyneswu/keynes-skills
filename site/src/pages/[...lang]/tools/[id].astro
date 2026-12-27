@@ -1,0 +1,15 @@
+---
+import Page from '../../../layouts/Page.astro';
+import { getDoc } from '../../../lib/docs';
+import { readme } from '../../../lib/readme';
+import { langs, type Lang } from '../../../lib/i18n';
+export function getStaticPaths() {
+  return langs.flatMap((lang) => readme[lang].tools.map((x) => {
+    const id = x.href.match(/tools\/([\w-]+)/)![1];
+    return { params: { lang: lang === 'en' ? 'en' : undefined, id }, props: { lang, id, when: x.when } };
+  }));
+}
+const { lang, id, when } = Astro.props as { lang: Lang; id: string; when: string };
+const { html, title } = await getDoc(`tools/${id}`, lang);
+---
+<Page lang={lang} path={`/tools/${id}/`} title={title} description={when}><article class="prose read" set:html={html} /></Page>

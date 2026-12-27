@@ -1,5 +1,0 @@
-interface:
-  display_name: "Repo Checkup"
-  short_description: "从六个角度给整个仓库做体检"
-policy:
-  allow_implicit_invocation: false

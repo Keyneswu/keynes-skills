@@ -1,0 +1,38 @@
+---
+import Page from '../../layouts/Page.astro';
+import Flow from '../../components/Flow.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import SkillCard from '../../components/SkillCard.astro';
+import SectionNav from '../../components/SectionNav.astro';
+import { getDoc } from '../../lib/docs';
+import { readme } from '../../lib/readme';
+import { langPaths, ui, type Lang } from '../../lib/i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang], { featured, tools } = readme[lang];
+const { html, headings, title } = await getDoc('workflow', lang);
+// 标题和第一段的“一句话”放到最上面，其余是正文
+const cut = html.indexOf('</p>') + 4;
+const thesis = html.slice(0, cut).match(/<strong>(.+?)<\/strong>/)![1].replace(/[。.]$/, '').replace(/^[a-z]/, (c) => c.toUpperCase());
+const big = featured.filter((f) => f.href.includes('/tools/')), small = featured.filter((f) => !big.includes(f));
+const rest = tools.filter((x) => !big.some((b) => b.href === x.href));
+const nav = [{ slug: 'top', text: t.top }, ...headings.filter((h) => h.depth === 2)];
+---
+<Page lang={lang} path="/" title={title} description={thesis}>
+  <h1 class="title">{title}<span>{thesis}</span></h1>
+  <div class="window panel flowbox" data-flat>
+    <div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><p class="window-label">workflow</p></div>
+    <div class="pad"><Flow lang={lang} /><Flow lang={lang} tall /></div>
+  </div>
+  <h2 class="section" id="top">{t.top}</h2>
+  <div class="two">{big.map((f) => <ToolCard item={f} lang={lang} />)}{small.map((f) => <SkillCard item={f} lang={lang} />)}</div>
+  <article class="prose read" set:html={html.slice(cut)} />
+  <h2 class="section">{t.more}</h2>
+  <div class="two">{rest.map((f) => <ToolCard item={f} lang={lang} />)}</div>
+  <SectionNav label={t.contents} items={nav} />
+</Page>
+<style>
+  .flowbox { margin-top: 40px; } .pad { padding: 28px clamp(14px, 3vw, 32px); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } @media (max-width: 720px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  .prose { margin-top: 72px; }
+</style>

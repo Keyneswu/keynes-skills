@@ -1,0 +1,26 @@
+---
+// 右侧的小圆点目录，样子和 keynes-site 一样
+interface Props { label: string; items: { slug: string; text: string }[] }
+const { label, items } = Astro.props;
+---
+<nav class="dots" aria-label={label}><ul>{items.map((h) => <li><a href={`#${h.slug}`}><span>{h.text}</span><i></i></a></li>)}</ul></nav>
+<style>
+  .dots { position: fixed; right: 1.25rem; top: 50%; translate: 0 -50%; z-index: 100; } ul { list-style: none; margin: 0; padding: 0; }
+  a { display: flex; align-items: center; justify-content: flex-end; gap: .65rem; height: 30px; padding-left: 8px; }
+  i { flex-shrink: 0; width: 8px; height: 8px; border: 2px solid var(--marker-outline); border-radius: 99px; transition: width .3s, height .3s, background .3s, border-color .3s; } a:hover i { border-color: var(--fill); }
+  span { font-size: .84rem; font-weight: 500; line-height: 1.4; white-space: nowrap; color: var(--text); opacity: 0; transform: translateX(6px); transition: opacity .3s, transform .3s; pointer-events: none; }
+  .dots:hover span, .dots:focus-within span { opacity: .75; transform: none; } .dots .on span, a:hover span { opacity: 1; transform: none; }
+  .on i { width: 3px; height: 26px; margin-right: 2px; border: 0; border-radius: 2px; background: var(--fill); }
+  .dots:is(:hover, :focus-within) ul { background: var(--background); border-radius: 10px; box-shadow: 0 0 0 10px var(--background); }
+  @media (max-width: 1240px) { .dots { display: none; } }
+</style>
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.dots a')];
+  const marks = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))!);
+  const update = () => {
+    let now = marks.findLastIndex((m) => m.getBoundingClientRect().top < 160);
+    if (now >= 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) now = marks.length - 1;
+    links.forEach((a, i) => { a.classList.toggle('on', i === now); i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+  };
+  addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
+</script>

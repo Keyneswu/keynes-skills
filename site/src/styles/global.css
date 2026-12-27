@@ -1,0 +1,91 @@
+@import './scenes.css';
+
+/* 颜色、字体和小窗口沿用 keynes-site。 */
+@font-face { font-family: 'IBM Plex Sans'; src: url('/fonts/ibm-plex-sans-latin.woff2') format('woff2'); font-weight: 100 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2212, U+2215; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('/fonts/ibm-plex-mono-400-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('/fonts/ibm-plex-mono-500-latin.woff2') format('woff2'); font-weight: 500; font-display: swap; unicode-range: U+0000-00FF; }
+/* 弯引号中英文共用编码，只在英文页用 Plex，中文页留给中文字体 */
+@font-face { font-family: 'Plex Punctuation'; src: url('/fonts/ibm-plex-sans-latin.woff2') format('woff2'); font-weight: 100 700; font-display: swap; unicode-range: U+2000-206F; }
+
+:root {
+  color-scheme: light;
+  /* 雾蓝配橙。--accent 用在文字上；--fill 是图里的大块重点，上面的字用 --on-fill；--mark 是重点句的底色 */
+  --background: #e6edf1; --surface: #f8fafb; --text: #1f2e38; --text-muted: #4b5c67; --text-subtle: #54656f; --divider: #cfdae1;
+  --marker-outline: #8093a0; --brand: #0a1a24; --row: #c6d2da; --accent: #ad3c09; --fill: #e2520f; --on-fill: #1d0b03;
+  --spot: rgb(0 0 0 / 45%); --mark: color-mix(in srgb, var(--fill) 30%, transparent);
+  --shadow-float: 0 30px 60px -28px rgb(0 0 0 / 22%), 0 10px 24px -14px rgb(0 0 0 / 14%);
+  --font-sans: 'IBM Plex Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace;
+}
+:root:lang(en) { --font-sans: 'IBM Plex Sans', 'Plex Punctuation', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; }
+.dark {
+  color-scheme: dark;
+  --background: #0f1a21; --surface: #16252e; --text: #d3dee4; --text-muted: #9fb1bc; --text-subtle: #8fa2ae; --divider: #263a46;
+  --marker-outline: #587080; --brand: #f6fafc; --row: #33495a; --accent: #ff9b6c; --fill: #ff8047; --on-fill: #1d0b03;
+  --spot: rgb(255 255 255 / 60%);
+  --shadow-float: 0 30px 60px -24px rgb(0 0 0 / 60%), 0 12px 24px -12px rgb(0 0 0 / 40%);
+}
+/* 首页的分工图单独用深蓝底，是全页最重的一块颜色 */
+.panel {
+  --background: #143040; --surface: #143040; --text: #e9f2f6; --text-muted: #a9c0cc; --text-subtle: #9db5c2; --divider: #2b4a5b;
+  --marker-outline: #6f909f; --brand: #ffffff; --row: #3b5c6e; --accent: #ffa67b; --fill: #ff8047; --on-fill: #1d0b03;
+  --spot: rgb(255 255 255 / 60%); color: var(--text);
+}
+.dark .panel { --background: #17394b; --surface: #17394b; --divider: #2c5063; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 32px; -webkit-text-size-adjust: 100%; scrollbar-color: var(--divider) var(--background); accent-color: var(--brand); caret-color: var(--brand); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { position: relative; margin: 0; background: var(--background); color: var(--text); font: 17.5px/1.85 var(--font-sans); overflow-wrap: break-word; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+::selection { background: color-mix(in srgb, var(--brand) 32%, transparent); }
+h1, h2, h3 { text-wrap: balance; letter-spacing: -.02em; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: fixed; inset: 8px auto auto 8px; z-index: 300; transform: translateY(-150%); padding: 8px 16px; border-radius: 6px; background: var(--surface); }
+.skip-link:focus { transform: none; }
+
+.wrap { width: min(100% - 48px, 920px); margin-inline: auto; }
+.read { max-width: 700px; }
+.title { margin: 56px 0 0; font-size: clamp(2.1rem, 5.4vw, 3.4rem); line-height: 1.15; letter-spacing: -.03em; font-weight: 700; }
+.title span { display: block; margin-top: .55em; font-size: clamp(1.15rem, 2.3vw, 1.5rem); font-weight: 500; line-height: 1.5; letter-spacing: -.01em; color: var(--text-subtle); }
+.section { margin: 72px 0 24px; font-size: 1.9rem; line-height: 1.2; }
+
+/* 正文 */
+.prose h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.2; margin: 56px 0 24px; }
+.prose h2 { font-size: 1.75rem; line-height: 1.3; margin: 88px 0 16px; }
+.prose h3 { font-size: 1.2rem; margin: 40px 0 8px; }
+.prose :is(p, ul, ol) { margin: 0 0 20px; }
+.prose :is(ul, ol) { padding-left: 1.35em; } .prose li { margin-bottom: 6px; } .prose li::marker { color: var(--text-subtle); }
+.prose strong { color: var(--brand); font-weight: 600; }
+/* 重点句像用荧光笔划过，扫读时先看到它 */
+.prose strong { padding: .08em .12em; background: linear-gradient(transparent 58%, var(--mark) 0); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.prose a, .link { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-decoration-thickness: 1px; text-underline-offset: .28em; transition: text-decoration-color .2s; }
+.prose a:hover, .link:hover { text-decoration-color: var(--accent); }
+.prose blockquote { margin: 0 0 24px; padding: 16px 20px; border: 1px solid var(--divider); border-radius: 10px; background: var(--surface); } .prose blockquote p { margin: 0; }
+code, pre { font-family: var(--font-mono); font-size: .92em; }
+.prose :not(pre) > code { padding: .12em .38em; border: 1px solid var(--divider); border-radius: 5px; background: var(--surface); }
+.table { overflow-x: auto; margin-bottom: 24px; } table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.6; }
+th, td { padding: 11px 18px 11px 0; border-bottom: 1px solid var(--divider); text-align: left; vertical-align: top; } th { font: 500 .8rem/1.4 var(--font-mono); color: var(--text-subtle); }
+
+/* 小窗口 */
+.window { --mx: 50%; --my: 50%; --tx: 0deg; --ty: 0deg; --lift: 0px; position: relative; border: 1px solid var(--divider); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-float); transform: perspective(1000px) rotateX(var(--tx)) rotateY(var(--ty)) translateY(var(--lift)); transition: transform .6s cubic-bezier(.16, 1, .3, 1), border-color .3s, opacity .9s cubic-bezier(.16, 1, .3, 1), translate .9s cubic-bezier(.16, 1, .3, 1), filter .9s cubic-bezier(.16, 1, .3, 1); }
+.window::before { content: ''; position: absolute; inset: -1px; z-index: 1; padding: 1px; border-radius: inherit; background: radial-gradient(220px circle at var(--mx) var(--my), var(--spot), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.window:hover::before { opacity: 1; }
+.window-bar { display: flex; align-items: center; gap: .85rem; min-width: 0; min-height: 42px; padding: .4rem 1.1rem; border-bottom: 1px solid var(--divider); }
+.window-dots { display: flex; flex-shrink: 0; gap: 6px; } .window-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--divider); }
+.window-label { flex: 1; overflow: hidden; margin: 0; font: 500 .78rem/1.4 var(--font-mono); color: var(--text-subtle); text-overflow: ellipsis; white-space: nowrap; }
+.say .window-label { margin: 0; }
+.tag { flex-shrink: 0; padding: .15rem .55rem; border-radius: 6px; background: var(--brand); color: var(--background); font-size: .78rem; font-weight: 600; line-height: 1.5; }
+
+/* 对 AI 说的话 */
+.say { margin: 0 0 28px; box-shadow: none; }
+.say .window-label { color: var(--accent); }
+.say pre { margin: 0; padding: 18px 1.25rem 20px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8; }
+.copy { margin-right: -.5rem; padding: .3rem .6rem; border: 0; border-radius: 6px; background: none; font-size: .82rem; line-height: 1.4; color: var(--text-muted); } .copy:hover { background: var(--divider); color: var(--brand); }
+.ch { opacity: 0; } .ch.in { opacity: 1; } .ch.cur { box-shadow: .55em 0 0 var(--fill); }
+
+@media (prefers-reduced-motion: no-preference) { .js .window.reveal:not(.in) { opacity: 0; translate: 0 28px; filter: blur(6px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (max-width: 640px) { body { font-size: 16.5px; } .wrap { width: calc(100% - 40px); } .title { margin-top: 32px; } .section { font-size: 1.6rem; margin-top: 60px; } }

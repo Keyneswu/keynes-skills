@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import DotField from '../components/DotField.astro';
+import Logos from '../components/Logos.astro';
+import { ui, url, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; path: string; title: string; description: string }
+const { lang, path, title, description } = Astro.props;
+const t = ui[lang], other: Lang = lang === 'en' ? 'zh' : 'en';
+const here = (p: string) => (path === p ? 'page' : undefined);
+---
+<!doctype html>
+<html lang={lang === 'en' ? 'en' : 'zh-CN'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(url(lang, path), Astro.site)} />
+    <link rel="alternate" hreflang="zh-CN" href={new URL(url('zh', path), Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(url('en', path), Astro.site)} />
+    <link rel="icon" href="data:," />
+    <script is:inline>
+      // 先定主题再显示页面，避免闪一下
+      (() => {
+        let saved = null;
+        try { saved = localStorage.getItem('theme'); } catch {}
+        const c = document.documentElement.classList;
+        c.add('js');
+        c.toggle('dark', saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+      })();
+    </script>
+  </head>
+  <body data-copy={t.copy} data-copied={t.copied} data-copy-fail={t.copyFail} data-prompt={t.prompt}>
+    <DotField />
+    <Logos />
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <header class="wrap">
+      <a class="brand" href={url(lang)}>Keynes Skills</a>
+      <nav>
+        <a href={url(lang)} aria-current={here('/')}>{t.workflow}</a>
+        <a href={url(lang, '/skills/')} aria-current={here('/skills/')}>{t.skills}</a>
+      </nav>
+      <a class="lang" href={url(other, path)} hreflang={other === 'en' ? 'en' : 'zh-CN'} aria-label={t.otherLangLabel}>{t.otherLang}</a>
+      <button class="theme" type="button" role="switch" aria-label={t.theme} aria-checked="false"><span aria-hidden="true">
+        <svg class="sun" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></svg>
+        <svg class="moon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.9 13.35A9 9 0 1 1 10.65 3.1 7 7 0 0 0 20.9 13.35Z" /></svg>
+      </span></button>
+    </header>
+    <main class="wrap" id="main"><slot /></main>
+    <footer class="wrap">
+      <p>{t.credit}</p>
+      <ul><li><a href="https://keyneswu.com">{t.home}</a></li><li><a href="https://github.com/Keyneswu/keynes-skills">GitHub</a></li></ul>
+    </footer>
+  </body>
+</html>
+<style>
+  header { display: flex; align-items: center; gap: 12px 22px; padding: 28px 0; font-size: .95rem; }
+  .brand { margin-right: auto; font-weight: 700; color: var(--brand); } nav { display: flex; gap: 22px; }
+  nav a { padding: 4px 0; color: var(--text-muted); border-bottom: 1px solid transparent; transition: color .2s; } nav a:hover, nav [aria-current] { color: var(--brand); } nav [aria-current] { border-color: var(--brand); }
+  .lang { min-width: 34px; padding: 1px 8px; border: 1px solid var(--divider); border-radius: 8px; background: var(--surface); text-align: center; font-size: .85rem; font-weight: 500; } .lang:hover { border-color: var(--brand); }
+  .theme { position: relative; flex-shrink: 0; width: 42px; height: 24px; padding: 0; border: 1px solid var(--divider); border-radius: 12px; background: var(--surface); } .theme:hover { border-color: var(--brand); } .theme::after { content: ''; position: absolute; inset: -10px -4px; }
+  .theme span { position: absolute; inset: 2px auto auto 2px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--background); color: var(--text-muted); box-shadow: 0 1px 3px rgb(0 0 0 / 18%); transition: transform .2s; }
+  :global(.dark) .theme span { transform: translateX(18px); } .moon, :global(.dark) .sun { display: none; } :global(.dark) .moon { display: block; }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 104px; padding: 22px 0 52px; border-top: 1px solid var(--divider); font-size: .88rem; color: var(--text-subtle); } footer p { margin: 0; } footer ul { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none; } footer a:hover { color: var(--brand); }
+  @media (max-width: 520px) { header { flex-wrap: wrap; padding: 20px 0; } nav { order: 5; width: 100%; } }
+</style>
+<script>import '../scripts/site';</script>

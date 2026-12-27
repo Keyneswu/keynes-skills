@@ -1,0 +1,44 @@
+---
+import Page from '../../layouts/Page.astro';
+import SkillCard from '../../components/SkillCard.astro';
+import SectionNav from '../../components/SectionNav.astro';
+import { getDoc, section } from '../../lib/docs';
+import { readme } from '../../lib/readme';
+import { langPaths, ui, url, type Lang } from '../../lib/i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang], { favorites, trials, collected, costNote } = readme[lang];
+const install = section((await getDoc('README', lang)).html, t.install);
+const flow = await getDoc('workflow', lang);
+const nav = [{ slug: 'favorites', text: t.favorites }, ...collected.map((g, i) => ({ slug: `group-${i}`, text: g.title.split(/[：:]/)[0] })), { slug: 'elsewhere', text: t.elsewhere }, { slug: 'install', text: t.install }];
+const end = lang === 'en' ? '.' : '。';
+---
+<Page lang={lang} path="/skills/" title={t.skills} description={t.skillsLead}>
+  <h1 class="title">{t.skills}<span>{t.skillsLead}</span></h1>
+  <p class="read lead">{t.skillsSee}{lang === 'en' && ' '}<a class="link" href={url(lang)}>{flow.title}</a>{end}</p>
+
+  <h2 class="section" id="favorites">{t.favorites}</h2>
+  <p class="read">{t.favoritesNote}</p>
+  <div class="cards">{favorites.map((s) => <SkillCard item={s} lang={lang} id={s.name.split(' ')[0].toLowerCase()} />)}</div>
+
+  <h2 class="section">{t.trials}</h2>
+  <p class="read">{t.trialsNote}{lang === 'en' && ' '}<a class="link" href="#install">{t.installAll}</a>{end}</p>
+  {collected.map((g, i) => (
+    <>
+      <h3 class="group" id={`group-${i}`}>{g.title}</h3>
+      <div class="cards">{g.items.map((s) => <SkillCard item={s} lang={lang} id={s.name} />)}</div>
+    </>
+  ))}
+  <p class="read cost">{costNote}</p>
+  <h3 class="group" id="elsewhere">{t.elsewhere}</h3>
+  <div class="cards">{trials.map((s) => <SkillCard item={s} lang={lang} id={s.name} />)}</div>
+
+  <h2 class="section" id="install">{t.install}</h2>
+  <div class="prose read" set:html={install} />
+  <SectionNav label={t.contents} items={nav} />
+</Page>
+<style>
+  p { margin: 0 0 20px; } .lead { margin-top: 20px; } .cost { margin-top: 28px; color: var(--text-muted); } .section { margin-bottom: 10px; }
+  .group { margin: 48px 0 18px; font-size: 1.25rem; line-height: 1.4; scroll-margin-top: 32px; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } @media (max-width: 720px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -22,7 +22,6 @@
     "./skills/dev/swarm",
     "./skills/dev/hold-on",
     "./skills/dev/sleep-time",
-    "./skills/dev/repo-checkup",
     "./skills/dev/diagnosing-bugs"
   ]
 }

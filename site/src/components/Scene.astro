@@ -1,0 +1,7 @@
+---
+import { drawScene } from '../lib/scenes';
+import type { Lang } from '../lib/i18n';
+interface Props { name: string; lang: Lang }
+const { name, lang } = Astro.props;
+---
+<svg class="scene" viewBox="0 0 320 150" aria-hidden="true" set:html={drawScene(name, lang)} />

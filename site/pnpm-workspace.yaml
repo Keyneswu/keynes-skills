@@ -1,0 +1,4 @@
+# wrangler 依赖的两个包要运行安装脚本，不允许的话 pnpm install 会报错
+allowBuilds:
+  esbuild: true
+  workerd: true

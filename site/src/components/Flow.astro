@@ -1,0 +1,36 @@
+---
+// 开头的分工图：想 → 做 → 查。横排给宽屏，竖排给手机。
+import { ui, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; tall?: boolean }
+const { lang, tall = false } = Astro.props;
+const t = ui[lang].flow;
+const [W, H] = tall ? [350, 430] : [1000, 300];
+const lead = tall ? [175, 44] : [110, 135], check = tall ? [175, 330] : [890, 135];
+const mids = tall ? [[60, 187], [175, 187], [290, 187]] : [[500, 40], [500, 135], [500, 230]];
+const curve = (a: number[], b: number[]) => tall ? `M${a}C${a[0]} ${(a[1] + b[1]) / 2} ${b[0]} ${(a[1] + b[1]) / 2} ${b}` : `M${a}C${(a[0] + b[0]) / 2} ${a[1]} ${(a[0] + b[0]) / 2} ${b[1]} ${b}`;
+const outs = mids.map((m) => curve(lead, m)), ins = mids.map((m) => curve(m, check));
+const back = tall ? 'M175 330C175 425 345 415 345 330V240C345 215 330 205 290 187' : 'M890 135C890 300 760 285 640 285C560 285 500 285 500 230';
+const ends = [{ p: lead, name: t.think, model: 'GPT Astra', cls: 'node lead' }, { p: check, name: t.check, model: 'Claude Opus', cls: 'node' }];
+---
+<svg class={tall ? 'flow tall' : 'flow wide'} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t.label}>
+  <g class="wires">{[...outs, ...ins].map((d) => <path d={d} />)}<path class="back" d={back} /></g>
+  {outs.map((d, i) => <circle class="out" r="5" style={`offset-path:path("${d}");--k:${i}`} />)}
+  {ins.map((d, i) => <circle class="into" r="5" style={`offset-path:path("${d}");--k:${i}`} />)}
+  <circle class="fix" r="5" style={`offset-path:path("${back}")`} />
+  {ends.map((n) => <g class={n.cls} transform={`translate(${n.p})`}><rect x="-74" y="-35" width="148" height="70" rx="12" /><text y="-3">{n.name}</text><text class="m" y="20">{n.model}</text></g>)}
+  {mids.map((p) => <g class="node" transform={`translate(${p})`}><rect x={tall ? -52 : -74} y="-28" width={tall ? 104 : 148} height="56" rx="12" /><text y="-1">{t.build}</text><text class="m" y="18">{tall ? 'Helium' : 'Gemini Helium'}</text></g>)}
+  <text class="note" x={tall ? 175 : 700} y={tall ? 422 : 272}>{t.back}</text>
+</svg>
+<style>
+  .flow { display: block; width: 100%; height: auto; font-family: var(--font-sans); } .tall { display: none; }
+  @media (max-width: 640px) { .wide { display: none; } .tall { display: block; } }
+  .wires path { fill: none; stroke: var(--marker-outline); stroke-width: 1.5; } .wires .back { stroke-dasharray: 3 7; }
+  rect { fill: var(--background); stroke: var(--marker-outline); stroke-width: 1.5; } text { fill: var(--text); text-anchor: middle; font-size: 20px; font-weight: 700; } .m { font: 400 13px var(--font-mono); fill: var(--text-muted); } .note { font-size: 14px; font-weight: 500; fill: var(--text-muted); }
+  .lead rect { fill: var(--fill); stroke: var(--fill); } .lead text, .lead .m { fill: var(--on-fill); }
+  circle { fill: var(--fill); opacity: 0; }
+  
+  .out { animation: out 6s calc(var(--k) * .16s) cubic-bezier(.45, 0, .55, 1) infinite; } .into { animation: into 6s calc(var(--k) * .3s) cubic-bezier(.45, 0, .55, 1) infinite; } .fix { animation: fix 6s cubic-bezier(.45, 0, .55, 1) infinite; }
+  @keyframes out { 0% { offset-distance: 0; opacity: 0; } 3% { opacity: 1; } 22% { offset-distance: 100%; opacity: 1; } 24%, 100% { offset-distance: 100%; opacity: 0; } }
+  @keyframes into { 0%, 30% { offset-distance: 0; opacity: 0; } 33% { opacity: 1; } 54% { offset-distance: 100%; opacity: 1; } 56%, 100% { offset-distance: 100%; opacity: 0; } }
+  @keyframes fix { 0%, 66% { offset-distance: 0; opacity: 0; } 69% { opacity: 1; } 92% { offset-distance: 100%; opacity: 1; } 95%, 100% { offset-distance: 100%; opacity: 0; } }
+</style>

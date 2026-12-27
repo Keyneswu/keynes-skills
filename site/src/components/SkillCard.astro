@@ -1,0 +1,35 @@
+---
+import Scene from './Scene.astro';
+import type { Item } from '../lib/readme';
+import type { Lang } from '../lib/i18n';
+interface Props { item: Item; lang: Lang; id?: string }
+const { item, lang, id } = Astro.props;
+const dot = lang === 'en' ? '.' : '。';
+---
+<article class="window card" id={id}>
+  <div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><p class="window-label">{item.by || new URL(item.href).host}</p></div>
+  <div class="art"><Scene name={item.name} lang={lang} /></div>
+  <div class="body">
+    <h3><a href={item.href}>{item.name}</a></h3>
+    <p>{item.when}{dot}</p>
+    {item.what && <p class="what">{item.what}{dot}</p>}
+  </div>
+</article>
+<style>
+  .card { display: flex; flex-direction: column; scroll-margin-top: 32px; }
+  .card:hover { --lift: -4px; border-color: color-mix(in srgb, var(--text) 22%, var(--divider)); }
+  .card:target { border-color: var(--brand); }
+  .art { padding: 18px 20px; border-bottom: 1px solid var(--divider); }
+  .body { padding: 18px 1.25rem 22px; }
+  h3 { margin: 0 0 6px; font-size: 1.12rem; font-weight: 600; line-height: 1.35; color: var(--brand); }
+  h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
+  h3 a:focus-visible { outline: none; } .card:has(a:focus-visible) { outline: 2px solid var(--brand); outline-offset: 3px; }
+  p { margin: 0; font-size: .96rem; line-height: 1.7; } .window-label { font-size: .78rem; line-height: 1.4; } .what { margin-top: 6px; color: var(--text-muted); }
+  @media (min-width: 721px) {
+    /* 落单的卡片横过来，占满一行 */
+    .card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+    .card:last-child:nth-child(odd) .window-bar { grid-column: 1 / -1; }
+    .card:last-child:nth-child(odd) .art { border-bottom: 0; border-right: 1px solid var(--divider); }
+    .card:last-child:nth-child(odd) .body { align-self: center; padding-inline: 1.8rem; }
+  }
+</style>

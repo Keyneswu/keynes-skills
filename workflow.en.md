@@ -1,0 +1,114 @@
+# How I get one thing done with AI
+
+In one sentence: **a strong model does the thinking, fast and cheap models do the building, and a model from a different company does the checking.**
+
+Models from different companies now write code about equally well. What makes the difference is whether you thought it through, and whether anyone really checked the result.
+
+Here is the whole process on a made-up example: **people in my study group keep forgetting to hand in their part, so I want a reminder tool.**
+
+## 1. Think it through
+
+When the idea is still vague, I go straight to [brainstorming](https://github.com/obra/superpowers/tree/main/skills/brainstorming). The AI asks me one question at a time and offers a few options, and I pick.
+
+If I don't understand the options, I just say so:
+
+```text
+What's the actual difference between B and C? I don't get it. Give me an example.
+```
+
+After a while I use [in-your-own-words](skills/explore/in-your-own-words/SKILL.md). The AI says back what I want and what problem I'm solving, so I can see **whether we're on the same page**.
+
+If it doesn't match, I haven't thought it through yet. If the problem is that I don't know the professional way to say it, I use [reframe](skills/explore/reframe/SKILL.md). It teaches me the words people in that field use, then rewrites my request with them.
+
+> "People keep forgetting to hand it in" → "One day before the deadline, remind only the people who haven't submitted"
+
+Some things can't be settled by talking. You have to see them. That's when I use [prototype](skills/explore/prototype/SKILL.md) to make a quick sample, look at it, decide, and throw it away. For this site's homepage, I had the AI make a few different versions first and chose from those.
+
+## 2. Look into it
+
+When I'm unsure about a choice, or need to study several repos, I use [council](https://github.com/0xNyk/council-of-high-intelligence). A single AI often misses features that matter a lot to me.
+
+The key is to have them **think separately first, then discuss**. Otherwise they tend to just agree with each other:
+
+```text
+Use council to look into this. Bring in a few Claude Opus and a few GPT Astra,
+all on high effort. Think independently first, then discuss,
+and give me one conclusion and a plan.
+```
+
+## 3. Write it down
+
+Once the plan is settled, I write it up as a spec with [OpenSpec](skills/dev/openspec-workflow/SKILL.md) before any building starts. Whoever builds it and whoever checks it both work from the same spec.
+
+**Before starting, set a few rules**: which language and framework, roughly how the code is divided, how to run and test it. If you don't say, the AI does whatever is easiest right now. It starts with a quick JavaScript script, and by the time that reaches ten thousand lines, switching to TypeScript is painful.
+
+If you don't know how to choose, have it explain first:
+
+```text
+Before you start, tell me: which language and framework do you plan to use,
+how will the code be divided, and why?
+What are the other options? Will I regret this if the project grows?
+```
+
+Put what you decide in the project's `AGENTS.md`, so every AI after this follows it.
+
+A few lines are enough. Only fix the things that are hard to change later. There is no code yet, so detailed rules are mostly guesses, and the AI will cling to the wrong ones. Fill in the rest after the first feature is done, using [agents-md](https://github.com/getsentry/skills/tree/main/skills/agents-md) to base it on the real code. Read it yourself when you do, so messy code doesn't get written down as a rule.
+
+## 4. Build it
+
+I use orchestration in [Orca](tools/orca.en.md): a strong model leads, splits up the work, and hands it to several fast, cheap models at once.
+
+```text
+Let's start. You're the lead. Use orchestration to run a few Gemini Helium (high)
+in parallel to build it, then have Claude Opus review at the end.
+```
+
+## 5. Check it
+
+The model that reviews is **not from the same company** as the one that wrote the code, and it only looks, never edits. Problems go back to be fixed, then it checks again.
+
+Once, dozens of tests all passed and the review still found 6 problems. For one of them, even the test had taken the wrong result as the right answer. **Passing tests doesn't mean it's right.**
+
+At the end I always try it myself.
+
+**When there's a bug, don't let the AI jump straight to fixing it.** Use [diagnosing-bugs](skills/dev/diagnosing-bugs/SKILL.md): first find a reliable way to reproduce it, then guess at the cause. If the same approach has failed twice, switch to [principle-attack-the-premise](skills/dev/principle-attack-the-premise/SKILL.md) and check whether the starting assumption was wrong.
+
+**Working doesn't mean well made.** I learned this the hard way. I only checked that the features worked, not how they were written, and later found dozens of files piled into one folder. So besides trying the features, look at how the files are organised. The best times to look:
+
+- Right after the first feature is done. There isn't much yet, so it's easy to change.
+- Before adding a big feature.
+- When you can't find things yourself.
+
+**Once everything checks out, archive the spec.** Archiving merges it into the main spec, which describes the system as it is now. That's where the AI learns about the project next time.
+
+This step is very easy to forget, and the AI won't remind you. I once finished 9 changes in a row before I noticed that none were archived and the main spec was still empty. So it's best to add this to the project's `AGENTS.md`:
+
+```text
+After an OpenSpec change is done and verified, remind me to archive it.
+Before proposing a new change, run openspec list to check for finished changes that were never archived.
+```
+
+## Before letting the AI work alone
+
+Sometimes I let the AI keep going while I sleep. Before I let go, I use [sleep-time](skills/dev/sleep-time/SKILL.md). It asks all its questions at once: where to stop, what not to touch, what to do if the quota runs out.
+
+It commits after every finished step, so there's always a way back if things go off track. When I wake up, it tells me what got done, where it got stuck, and what's waiting for my decision.
+
+## Stop every so often
+
+AI works fast, and I easily lose track. Then I use [hold-on](skills/dev/hold-on/SKILL.md) to make it stop and explain what it did, why each thing was needed, and where we are now.
+
+If it can't explain why something was needed, it has probably gone off track.
+
+## The models I use now
+
+My setup as of December 2026. Models change quickly, so the roles matter more than the names.
+
+| Role | Model | Why |
+|---|---|---|
+| Lead, discussion | GPT-6.3 Astra | Strong, good at thinking and splitting up work |
+| Joins the discussion | Claude Opus 5.6 (high) | A view from another company |
+| Writing code | Gemini Helium (high) | Fast and efficient |
+| Review | Claude Opus 5.6 | Not from the same company as the one writing the code |
+
+This uses a lot of quota. It suits work that's big enough, when you have quota to spare. For small things, one AI is fine.

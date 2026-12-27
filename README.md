@@ -1,10 +1,21 @@
 # keynes-skills
 
+[English](README.en.md)
+
 我用 AI 时最烦的，是觉得自己问的问题不对、不够专业。专业知识不够，就写不出好的 prompt，也判断不了 AI 的答案对不对。AI 有时走在一条错误的路上，还会一直走下去。
 
 这里收的是我找来应对这些问题的 skill，**大多是别人写的**，每个都标了出处。
 
 想看我怎么把它们串起来用，读[我怎么用 AI 做一件事](workflow.md)。
+
+## 最推荐的四个
+
+| 名字 | 为什么推荐 |
+|---|---|
+| [微信输入法](tools/wechat-input.md)（强推） | 跟 AI 讲需求直接用说的。识别得很准，中英文混着说也方便 |
+| [Orca](tools/orca.md)（强推） | 在一个窗口里用好几家的 coding agent，还能让强模型指挥其他模型一起做 |
+| [i-have-adhd](https://github.com/ayghri/i-have-adhd) | 让 AI 先说重点，不用在一大段话里找答案 |
+| [OpenSpec](https://github.com/Fission-AI/OpenSpec) | 先把要做什么写成规格，再让 AI 动手。做的人和查的人都照着同一份来 |
 
 ## 收录的 skill
 
@@ -35,7 +46,6 @@
 | [principle-attack-the-premise](skills/dev/principle-attack-the-premise/SKILL.md) | 同一个思路修了两次还不行 | 先写下并检验共同的前提，再决定怎么修 |
 | [arena](skills/dev/arena/SKILL.md) | 不想被第一版方案带着走 | 几个 AI 各做一版，选一版当底子，再吸收其他版本的长处 |
 | [interrogate](skills/dev/interrogate/SKILL.md) | 代码或方案做好了，不确定对不对 | 几个 AI 来挑错，只留下能跑出证据的问题 |
-| [repo-checkup](skills/dev/repo-checkup/SKILL.md)（自己写的） | 功能做出来了，但不知道代码写得好不好 | 从六个角度给仓库做体检，用大白话说清最该先改什么 |
 | [hold-on](skills/dev/hold-on/SKILL.md)（自己写的） | AI 做得太快，我跟不上了 | 先停手，说清做了什么、为什么做、哪里可能走偏 |
 | [sleep-time](skills/dev/sleep-time/SKILL.md)（自己写的） | 要去睡觉，想让 AI 继续做 | 先把问题一次问完，再做到约定的地方，最后留一份交代 |
 | [swarm](skills/dev/swarm/SKILL.md) | 活很多，而且能分开做 | 分给多个 AI 并行做，最后汇总成一份报告 |
@@ -87,7 +97,7 @@ superpowers 在 Claude Code 里这样装：
 
 ## 出处和更新
 
-learn-by-task、openspec-workflow、hold-on、sleep-time 和 repo-checkup 是我自己写的，其余的来自两位作者，都是 MIT 许可证，原许可证放在各自的文件夹里：
+learn-by-task、openspec-workflow、hold-on 和 sleep-time 是我自己写的，其余的来自两位作者，都是 MIT 许可证，原许可证放在各自的文件夹里：
 
 - Lauren Tan（poteto）的 [pstack](https://github.com/cursor/plugins/tree/main/pstack)：in-your-own-words、reframe、sharpen、principle-attack-the-premise、arena、interrogate、swarm。
 - Matt Pocock 的 [skills](https://github.com/mattpocock/skills)：grilling、prototype、diagnosing-bugs。

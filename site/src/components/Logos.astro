@@ -1,0 +1,37 @@
+---
+// 散落在整页两侧空白里的 AI 图标，只当背景：每隔一段放一个，左右交替。
+// 每格一样高，竖着排；页面不够长时，放不下的格子会换到右边一列，被 overflow 整个藏掉，不会只露半个。
+const files = import.meta.glob<string>('../icons/*.svg', { query: '?raw', import: 'default', eager: true });
+// 每个图形只写一份，下面用 <use> 引用
+const shape = (name: string) => files[`../icons/${name}.svg`].match(/<path[\s\S]*(?=<\/svg>)/)![0];
+const names = ['claude', 'openai', 'antigravity', 'grok', 'gemini', 'claudecode', 'codex', 'grokbot'];
+const sizes = [84, 74, 88, 66, 60, 70, 62, 76], turns = [-14, 16, 12, -10, 8, -12, 18, -16];
+const downs = [104, 60, 190, 90, 230, 130, 20, 170]; // 在格子里往下多少
+const across = [.36, .5, .32, .62, .4, .42, .34, .56]; // 在一侧空白里的横向位置，0 靠正文，1 靠屏幕边
+const marks = Array.from({ length: 40 }, (_, i) => {
+  // 每轮错开一位，同一个图标不会总在同一侧
+  const n = (i + Math.floor(i / 8)) % 8;
+  return { name: names[n], side: i % 2 ? 'left' : 'right', style: `--y:${downs[i % 8]}px;--f:${across[i % 8]};--s:${sizes[n]}px;--r:${turns[(i * 3) % 8]}deg;--k:${i % 7}` };
+});
+---
+<div class="logos" aria-hidden="true">
+  <svg class="defs">{names.map((n) => <symbol id={`logo-${n}`} viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" set:html={shape(n)} />)}</svg>
+  {marks.map((k) => <div><i class={k.side} style={k.style}><svg><use href={`#logo-${k.name}`} /></svg></i></div>)}
+</div>
+<style>
+  .logos { --gap: calc(50% - 460px); position: absolute; inset: 0; z-index: -1; display: flex; flex-flow: column wrap; overflow: hidden; overflow-anchor: none; color: var(--marker-outline); pointer-events: none; }
+  .defs { position: absolute; width: 0; height: 0; }
+  div > div { position: relative; flex: none; width: 100%; height: 480px; }
+  i { position: absolute; top: var(--y); width: var(--s); height: var(--s); rotate: var(--r); opacity: .45; }
+  .right { right: calc(var(--gap) * (1 - var(--f)) - var(--s) / 2); } .left { left: calc(var(--gap) * (1 - var(--f)) - var(--s) / 2); }
+  /* 第一个放在标题右边 */
+  div:first-of-type > .right { right: calc(var(--gap) + 70px); }
+  i svg { display: block; width: 100%; height: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    i { animation: drift calc(9s + var(--k) * .7s) calc(var(--k) * -2.3s) ease-in-out infinite alternate; }
+    @keyframes drift { from { transform: translate(-5px, -7px) rotate(-3deg); } to { transform: translate(5px, 7px) rotate(3deg); } }
+  }
+  /* 两侧没有空白了，只留标题旁边那一个 */
+  @media (max-width: 1240px) { div:not(:first-of-type) > i { display: none; } div:first-of-type > .right { right: 40px; } }
+  @media (max-width: 640px) { div:first-of-type > .right { top: 86px; right: 20px; width: 52px; height: 52px; } }
+</style>

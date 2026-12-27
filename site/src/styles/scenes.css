@@ -1,0 +1,35 @@
+/* 图解：线条用文字颜色，重点用 --fill。没有 JS 或关了动画时，直接显示最终画面。 */
+.scene { display: block; width: 100%; height: auto; color: var(--text-subtle); font: 500 13px var(--font-sans); }
+.scene rect, .scene circle, .scene path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.scene text { fill: var(--text); }
+.scene .big { font-size: 17px; font-weight: 600; } .scene .dim { fill: var(--text-subtle); } .scene .mono { font: 500 12px var(--font-mono); }
+.scene .node, .scene .sheet, .scene .snap { fill: var(--surface); }
+.scene .solid { fill: var(--fill); stroke: none; } .scene .pick { fill: var(--fill); stroke: var(--fill); }
+.scene .on-pick { fill: var(--on-fill); } .scene .on-pick-line { stroke: var(--on-fill); stroke-width: 2.5; }
+.scene .strong, .scene .chosen { stroke: var(--fill); stroke-width: 2; } .scene .thick { stroke-width: 5; } .scene .track { stroke: var(--divider); stroke-width: 5; } .scene .thin { stroke: var(--marker-outline); stroke-width: 1; }
+.scene .row { stroke: var(--row); stroke-width: 6; } .scene .strongrow { stroke: var(--text-subtle); }
+.scene .moon { stroke: var(--fill); stroke-width: 2; }
+.scene .fade { opacity: .45; } .scene .fade-late { opacity: .3; } .scene .out { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .scene:not(.play) :is(.in, .draw, .rise) { opacity: 0; }
+  .play :is(.in, .draw, .rise, .snap, .grow, .tilt, .fade, .fade-late, .out) { animation: s-in .5s calc(var(--i) * .22s) cubic-bezier(.16, 1, .3, 1) both; transform-box: fill-box; }
+  .play .draw { stroke-dasharray: 1; animation: s-draw .6s calc(var(--i) * .22s) cubic-bezier(.45, 0, .2, 1) both; }
+  .play .rise { animation: s-rise .7s calc(var(--i) * .22s) cubic-bezier(.16, 1, .3, 1) both; }
+  .play .snap { animation: s-snap .7s calc(var(--i) * .22s + .4s) cubic-bezier(.16, 1, .3, 1) both; }
+  .play .grow { transform-origin: bottom; animation: s-grow .8s calc(var(--i) * .22s) cubic-bezier(.16, 1, .3, 1) both; }
+  .play .tilt { animation: s-tilt .9s calc(var(--i) * .22s) ease-in-out both; transform-origin: center; }
+  .play .fade { animation: s-fade .6s calc(var(--i) * .22s + .5s) both; }
+  .play .fade-late { animation: s-late .5s 1.5s both; } .play .in.fade-late { animation: s-in .5s calc(var(--i) * .22s) both, s-late-only .5s 1.3s forwards; }
+  .play .out { animation: s-out .2s calc(var(--i) * .22s + .1s) both; }
+}
+@keyframes s-in { from { opacity: 0; } }
+@keyframes s-draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
+@keyframes s-rise { from { transform: translateY(70px); opacity: 0; } }
+@keyframes s-snap { from { transform: translate(var(--dx), var(--dy)); } }
+@keyframes s-grow { from { transform: scaleY(0); } }
+@keyframes s-tilt { 0%, 100% { transform: none; } 30% { transform: rotate(-3deg); } 65% { transform: rotate(2.4deg); } }
+@keyframes s-fade { from { opacity: 1; } }
+@keyframes s-late { from { opacity: 1; } }
+@keyframes s-late-only { to { opacity: .3; } }
+@keyframes s-out { from { opacity: 1; } }

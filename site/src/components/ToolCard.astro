@@ -1,0 +1,62 @@
+---
+// 微信输入法、Orca 和 Grok Bot 的大图解，画布 440×230
+import type { Item } from '../lib/readme';
+import { ui, type Lang } from '../lib/i18n';
+interface Props { item: Item; lang: Lang }
+const { item, lang } = Astro.props;
+const t = ui[lang], en = lang === 'en';
+const kind = item.href.match(/tools\/([\w-]+)/)![1];
+const wave = [10, 22, 38, 26, 52, 70, 44, 60, 82, 56, 34, 62, 46, 26, 40, 18, 28, 12];
+const said = ['用', ' council ', '去', ' review ', '这个仓库'];
+const agents = ['Claude Code', 'Codex', 'Antigravity', 'Grok Build'];
+---
+<article class="window tool">
+  <div class="window-bar">
+    <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <p class="window-label">{kind}</p>
+    {item.must && <span class="tag">{t.must}</span>}
+  </div>
+  <svg class="scene" viewBox="0 0 440 230" aria-hidden="true">
+    {kind === 'wechat-input' && <>
+      <g class="wave">{wave.map((h, i) => <rect style={`--k:${i}`} x={104 + i * 13} y={72 - h / 2} width="6" height={h} rx="3" />)}</g>
+      <g class="mic"><rect x="52" y="44" width="20" height="36" rx="10" /><path d="M42 66a20 20 0 0 0 40 0M62 86v12M52 98h20" /></g>
+      <rect x="40" y="142" width="360" height="54" rx="10" />
+      <text class="heard" x="60" y="175">{said.map((w, i) => <tspan class="in" style={`--i:${2 + i * 1.3}`} xml:space="preserve">{w}</tspan>)}</text>
+    </>}
+    {kind === 'orca' && <>
+      {agents.map((a, i) => <g class="tab" style={`--k:${i}`}><rect x={16 + i * 103} y="14" width="97" height="34" rx="8" /><text x={64.5 + i * 103} y="36" text-anchor="middle">{a}</text></g>)}
+      <g class="wires">{[104, 146, 188].map((y) => <path d={`M136 146C190 146 190 ${y} 244 ${y}`} />)}</g>
+      {[104, 146, 188].map((y, i) => <circle class="go" r="4.5" style={`--k:${i};offset-path:path("M136 146C190 146 190 ${y} 244 ${y}")`} />)}
+      <rect class="pick" x="30" y="122" width="106" height="48" rx="10" /><text class="on-pick big" x="83" y="152" text-anchor="middle">{en ? 'Lead' : '指挥'}</text>
+      {[104, 146, 188].map((y, i) => <g class="worker" style={`--k:${i}`}><rect x="246" y={y - 16} width="166" height="32" rx="8" /><rect class="fill" x="258" y={y - 3} width="142" height="6" rx="3" /></g>)}
+    </>}
+    {kind === 'grok-bot' && <>
+      <path class="thin" stroke-dasharray="4 6" d="M30 150H410" /><text class="dim" x="30" y="172">{en ? 'Tell me below ¥40' : '低于 40 元告诉我'}</text>
+      <path class="draw strong" style="--i:0;animation-duration:1.8s" pathLength="1" d="M30 60L90 52 150 78 210 66 270 104 320 98 366 174" />
+      <circle class="solid in" style="--i:8" cx="366" cy="174" r="6" />
+      <g class="in" style="--i:9"><rect class="pick" x="270" y="24" width="140" height="42" rx="10" /><text class="on-pick big" x="340" y="51" text-anchor="middle">{en ? 'Now ¥38' : '降到 38 元了'}</text></g>
+    </>}
+  </svg>
+  <div class="body"><h3><a href={item.href}>{item.name}</a></h3><p>{item.when}{en ? '.' : '。'}</p></div>
+</article>
+<style>
+  .tool { display: flex; flex-direction: column; } .tool:hover { --lift: -4px; border-color: color-mix(in srgb, var(--text) 22%, var(--divider)); }
+  svg { padding: 14px 16px; border-bottom: 1px solid var(--divider); }
+  .body { padding: 20px 1.35rem 24px; } h3 { margin: 0 0 6px; font-size: 1.45rem; font-weight: 700; line-height: 1.3; color: var(--brand); } .body p { margin: 0; line-height: 1.7; }
+  h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 14px; } h3 a:focus-visible { outline: none; } .tool:has(a:focus-visible) { outline: 2px solid var(--brand); outline-offset: 3px; }
+  .wave rect { fill: var(--fill); stroke: none; transform-box: fill-box; transform-origin: center; } .heard { font-size: 21px; font-weight: 600; } .mic * { stroke: var(--fill); stroke-width: 2; }
+  .tab text { font: 500 12.5px var(--font-mono); } .worker .fill { fill: color-mix(in srgb, var(--fill) 60%, var(--surface)); stroke: none; transform-box: fill-box; transform-origin: left; } .go { fill: var(--fill); stroke: none; opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .play .wave rect { animation: talk 1.1s calc(var(--k) * -.13s) ease-in-out infinite alternate; } @keyframes talk { from { transform: scaleY(.3); } }
+    .play .tab rect { animation: tab 6s calc(var(--k) * 1.5s) infinite; } @keyframes tab { 0%, 22% { stroke: var(--fill); stroke-width: 2.5; } 25%, 100% { stroke: currentColor; stroke-width: 1.5; } }
+    .play .go { animation: go 4s calc(var(--k) * .2s) cubic-bezier(.45, 0, .55, 1) infinite; } @keyframes go { 0% { offset-distance: 0; opacity: 0; } 4% { opacity: 1; } 25% { offset-distance: 100%; opacity: 1; } 27%, 100% { offset-distance: 100%; opacity: 0; } }
+    .play .fill { animation: fill 4s calc(var(--k) * .2s) infinite; } @keyframes fill { 0%, 24% { transform: scaleX(0); } 80%, 94% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+  }
+  @media (min-width: 721px) {
+    /* 落单的卡片横过来，占满一行 */
+    .tool:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+    .tool:last-child:nth-child(odd) .window-bar { grid-column: 1 / -1; }
+    .tool:last-child:nth-child(odd) svg { border-bottom: 0; border-right: 1px solid var(--divider); }
+    .tool:last-child:nth-child(odd) .body { align-self: center; padding-inline: 1.8rem; }
+  }
+</style>

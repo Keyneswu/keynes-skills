@@ -71,7 +71,7 @@ B 和 C 到底有什么区别？我没看懂。举个例子。
 
 **出了 bug，别让 AI 上来就改。** 用 [diagnosing-bugs](skills/dev/diagnosing-bugs/SKILL.md)，先找到能稳定重现它的办法，再猜原因。同一个思路修了两次还不行，就换 [principle-attack-the-premise](skills/dev/principle-attack-the-premise/SKILL.md)，回头检查是不是一开始就想错了。
 
-**能用，也不等于写得好。** 我吃过这个亏：只看功能对不对，没看它是怎么写的，后来才发现几十个文件全堆在一个文件夹里。所以可以用 [repo-checkup](skills/dev/repo-checkup/SKILL.md) 给整个仓库做一次体检。这几个时候最值得做：
+**能用，也不等于写得好。** 我吃过这个亏：只看功能对不对，没看它是怎么写的，后来才发现几十个文件全堆在一个文件夹里。所以除了试功能，也要看一眼文件是怎么放的。这几个时候最值得看：
 
 - 第一个功能刚做完。这时候东西少，最好改。
 - 准备加一个大功能之前。

@@ -1,0 +1,209 @@
+<!-- 来自 keynes-site；这里文字多，往下读时点阵淡出并停止 -->
+<canvas class="dot-field" aria-hidden="true"></canvas>
+
+<style>
+  .dot-field {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('.dot-field');
+  const ctx = canvas?.getContext('2d');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (canvas && ctx) {
+    const GAP = 26;
+    const RADIUS = 240;
+    const PULL = 9;
+    const RIPPLE_SPEED = 900; // px per second
+    const RIPPLE_WIDTH = 70;
+
+    type Ripple = { x: number; y: number; start: number };
+
+    let width = 0;
+    let height = 0;
+    let baseRgb = [128, 128, 128];
+    let lightRgb = [255, 255, 255];
+    let pointerSeen = 0;
+    let scrollShift = 0;
+    let running = false;
+    const ripples: Ripple[] = [];
+    const target = { x: 0, y: 0 };
+    const spot = { x: 0, y: 0, strength: 0.6 };
+
+    const rgbOf = (value: string) => {
+      const probe = document.createElement('span');
+      probe.style.color = value;
+      document.body.append(probe);
+      const rgb = getComputedStyle(probe).color.match(/\d+(\.\d+)?/g)!.slice(0, 3).map(Number);
+      probe.remove();
+      return rgb;
+    };
+
+    const readColors = () => {
+      const styles = getComputedStyle(document.documentElement);
+      baseRgb = rgbOf(styles.getPropertyValue('--text').trim() || '#888');
+      lightRgb = rgbOf(styles.getPropertyValue('--brand').trim() || '#fff');
+    };
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!pointerSeen) {
+        spot.x = target.x = width * 0.7;
+        spot.y = target.y = height * 0.4;
+      }
+      draw(performance.now());
+    };
+
+    const draw = (time: number) => {
+      const still = reducedMotion.matches;
+      ctx.clearRect(0, 0, width, height);
+      const visible = Math.max(0, 1 - window.scrollY / (height * 0.7));
+      canvas.style.opacity = String(visible);
+      if (!visible) return;
+
+      if (!still && time - pointerSeen > 3500) {
+        const t = time / 1000;
+        target.x = width * (0.5 + 0.34 * Math.sin(t * 0.3));
+        target.y = height * (0.5 + 0.3 * Math.sin(t * 0.47 + 1.2));
+      }
+
+      const ease = still ? 1 : 0.12;
+      spot.x += (target.x - spot.x) * ease;
+      spot.y += (target.y - spot.y) * ease;
+      spot.strength += ((time - pointerSeen < 3500 ? 1 : 0.6) - spot.strength) * 0.04;
+
+      const scroll = still ? 0 : window.scrollY;
+      scrollShift += (scroll * 0.35 - scrollShift) * (still ? 1 : 0.15);
+      const offsetY = -(scrollShift % GAP);
+
+      while (ripples.length && (time - ripples[0].start) / 1000 * RIPPLE_SPEED > Math.hypot(width, height)) {
+        ripples.shift();
+      }
+
+      const [br, bg, bb] = baseRgb;
+      const [lr, lg, lb] = lightRgb;
+
+      // Resting dots share one path; lit dots are drawn on top one by one.
+      ctx.fillStyle = `rgba(${br}, ${bg}, ${bb}, 0.13)`;
+      ctx.beginPath();
+      const lit: [number, number, number][] = [];
+
+      for (let y = offsetY; y < height + GAP; y += GAP) {
+        for (let x = GAP / 2; x < width; x += GAP) {
+          let px = x;
+          let py = y;
+          let glow = 0;
+
+          const dx = spot.x - x;
+          const dy = spot.y - y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < RADIUS) {
+            const t = (1 - dist / RADIUS) ** 2 * spot.strength;
+            glow = t;
+            if (!still && dist > 0.001) {
+              px += (dx / dist) * PULL * t;
+              py += (dy / dist) * PULL * t;
+            }
+          }
+
+          for (const ripple of ripples) {
+            const rx = x - ripple.x;
+            const ry = y - (ripple.y - scrollShift);
+            const rd = Math.hypot(rx, ry);
+            const age = (time - ripple.start) / 1000;
+            const band = Math.abs(rd - age * RIPPLE_SPEED);
+            if (band < RIPPLE_WIDTH && rd > 0.001) {
+              const fade = Math.max(0, 1 - age / 1.4);
+              const t = (1 - band / RIPPLE_WIDTH) * fade;
+              glow = Math.max(glow, t);
+              px += (rx / rd) * 6 * t;
+              py += (ry / rd) * 6 * t;
+            }
+          }
+
+          if (glow > 0.02) lit.push([px, py, glow]);
+          else {
+            ctx.moveTo(px + 1, py);
+            ctx.arc(px, py, 1, 0, Math.PI * 2);
+          }
+        }
+      }
+      ctx.fill();
+
+      for (const [px, py, t] of lit) {
+        const red = Math.round(br + (lr - br) * t);
+        const green = Math.round(bg + (lg - bg) * t);
+        const blue = Math.round(bb + (lb - bb) * t);
+        ctx.fillStyle = `rgba(${red}, ${green}, ${blue}, ${0.13 + t * 0.8})`;
+        ctx.beginPath();
+        ctx.arc(px, py, 1 + t * 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    const loop = (time: number) => {
+      if (document.hidden || reducedMotion.matches) {
+        running = false;
+        return;
+      }
+      draw(time);
+      requestAnimationFrame(loop);
+    };
+
+    const start = () => {
+      if (running || document.hidden || reducedMotion.matches) return;
+      running = true;
+      requestAnimationFrame(loop);
+    };
+
+    window.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      target.x = event.clientX;
+      target.y = event.clientY;
+      pointerSeen = performance.now();
+      if (reducedMotion.matches) {
+        spot.x = target.x;
+        spot.y = target.y;
+        draw(pointerSeen);
+      }
+    }, { passive: true });
+
+    window.addEventListener('pointerdown', (event) => {
+      if (reducedMotion.matches) return;
+      // Clicks on controls belong to the control; only the empty page ripples.
+      const target = event.target as Element | null;
+      if (target?.closest('a, button, input, textarea, select, label, summary, [role="button"], .window')) return;
+      // Ripples live in the dot layer's own coordinates so they travel with it on scroll.
+      ripples.push({ x: event.clientX, y: event.clientY + scrollShift, start: performance.now() });
+      if (ripples.length > 4) ripples.shift();
+    }, { passive: true });
+
+    document.documentElement.addEventListener('mouseleave', () => { pointerSeen = 0; });
+    window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', start);
+    reducedMotion.addEventListener('change', () => {
+      draw(performance.now());
+      start();
+    });
+    new MutationObserver(() => {
+      readColors();
+      draw(performance.now());
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+    readColors();
+    resize();
+    start();
+  }
+</script>
