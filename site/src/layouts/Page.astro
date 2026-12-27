@@ -66,7 +66,8 @@ const here = (p: string) => (path === p ? 'page' : undefined);
     </header>
     <main class="wrap" id="main"><slot /></main>
     <footer class="wrap">
-      <p>{t.credit}</p>
+      <p class="credit">{t.credit}</p>
+      <p>© {new Date().getFullYear()} Keynes Wu</p>
       <ul><li><a href="https://keyneswu.com">{t.home}</a></li><li><a href="https://github.com/Keyneswu/keynes-skills">GitHub</a></li></ul>
     </footer>
   </body>
@@ -79,7 +80,7 @@ const here = (p: string) => (path === p ? 'page' : undefined);
   .theme { position: relative; flex-shrink: 0; width: 42px; height: 24px; padding: 0; border: 1px solid var(--divider); border-radius: 12px; background: var(--surface); } .theme:hover { border-color: var(--brand); } .theme::after { content: ''; position: absolute; inset: -10px -4px; }
   .theme span { position: absolute; inset: 2px auto auto 2px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--background); color: var(--text-muted); box-shadow: 0 1px 3px rgb(0 0 0 / 18%); transition: transform .2s; }
   :global(.dark) .theme span { transform: translateX(18px); } .moon, :global(.dark) .sun { display: none; } :global(.dark) .moon { display: block; }
-  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 104px; padding: 22px 0 52px; border-top: 1px solid var(--divider); font-size: .88rem; color: var(--text-subtle); } footer p { margin: 0; } footer ul { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none; } footer a:hover { color: var(--brand); }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 104px; padding: 22px 0 52px; border-top: 1px solid var(--divider); font-size: .88rem; color: var(--text-subtle); } footer p { margin: 0; } .credit { flex-basis: 100%; } footer ul { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none; } footer a:hover { color: var(--brand); }
   @media (max-width: 520px) { header { flex-wrap: wrap; padding: 20px 0; } nav { order: 5; width: 100%; } }
 </style>
 <script>import '../scripts/site';</script>

@@ -40,7 +40,7 @@ and give me one conclusion and a plan.
 
 Once the plan is settled, I write it up as a spec with [OpenSpec](skills/dev/openspec-workflow/SKILL.md) before any building starts. Whoever builds it and whoever checks it both work from the same spec.
 
-**Before starting, set a few rules**: which language and framework, roughly how the code is divided, how to run and test it. If you don't say, the AI does whatever is easiest right now. It starts with a quick JavaScript script, and by the time that reaches ten thousand lines, switching to TypeScript is painful.
+**Before starting, set a few rules**: which language and framework, roughly how the code is divided, how to run and test it. If you don't say, the AI does whatever is easiest right now. It starts with a quick JavaScript script, and by the time the project has grown, switching to TypeScript is painful.
 
 If you don't know how to choose, have it explain first:
 
@@ -67,13 +67,13 @@ in parallel to build it, then have Claude Opus review at the end.
 
 The model that reviews is **not from the same company** as the one that wrote the code, and it only looks, never edits. Problems go back to be fixed, then it checks again.
 
-Once, dozens of tests all passed and the review still found 6 problems. For one of them, even the test had taken the wrong result as the right answer. **Passing tests doesn't mean it's right.**
+Even when every test passes, a review can still find problems. Sometimes the test itself is wrong and takes the wrong result as the right answer. **Passing tests doesn't mean it's right.**
 
 At the end I always try it myself.
 
 **When there's a bug, don't let the AI jump straight to fixing it.** Use [diagnosing-bugs](skills/dev/diagnosing-bugs/SKILL.md): first find a reliable way to reproduce it, then guess at the cause. If the same approach has failed twice, switch to [principle-attack-the-premise](skills/dev/principle-attack-the-premise/SKILL.md) and check whether the starting assumption was wrong.
 
-**Working doesn't mean well made.** I learned this the hard way. I only checked that the features worked, not how they were written, and later found dozens of files piled into one folder. So besides trying the features, look at how the files are organised. The best times to look:
+**Working doesn't mean well made.** If you only check that the features work, it's easy to miss messy code, such as every file piled into one folder. So besides trying the features, look at how the files are organised. The best times to look:
 
 - Right after the first feature is done. There isn't much yet, so it's easy to change.
 - Before adding a big feature.
@@ -81,7 +81,7 @@ At the end I always try it myself.
 
 **Once everything checks out, archive the spec.** Archiving merges it into the main spec, which describes the system as it is now. That's where the AI learns about the project next time.
 
-This step is very easy to forget, and the AI won't remind you. I once finished 9 changes in a row before I noticed that none were archived and the main spec was still empty. So it's best to add this to the project's `AGENTS.md`:
+This step is very easy to forget, and the AI won't remind you. After several changes in a row, it's easy to have archived none of them, which leaves the main spec empty. So it's best to add this to the project's `AGENTS.md`:
 
 ```text
 After an OpenSpec change is done and verified, remind me to archive it.
