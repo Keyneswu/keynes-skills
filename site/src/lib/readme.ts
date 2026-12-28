@@ -1,6 +1,6 @@
 // 从仓库根目录的 README 表格里取 skill 和工具。中英文两份的结构必须一致。
-import zhMd from '../../../README.md?raw';
-import enMd from '../../../README.en.md?raw';
+import zhMd from '../../../README.zh.md?raw';
+import enMd from '../../../README.md?raw';
 import { rewrite } from './docs';
 import type { Lang } from './i18n';
 
@@ -50,4 +50,4 @@ export const readme = { zh: parse(zhMd, 'zh'), en: parse(enMd, 'en') };
 
 // 两份 README 漏了哪个 skill，构建时就报错
 const names = (r: (typeof readme)['zh']) => [...r.collected.flatMap((g) => g.items), ...r.favorites, ...r.trials].map((i) => i.name).join();
-if (names(readme.zh) !== names(readme.en)) throw new Error('README.md 和 README.en.md 收录的 skill 不一致');
+if (names(readme.zh) !== names(readme.en)) throw new Error('README.md 和 README.zh.md 收录的 skill 不一致');

@@ -14,7 +14,8 @@ export function rewrite(href: string, lang: Lang) {
 }
 
 export async function getDoc(name: string, lang: Lang) {
-  const id = lang === 'en' ? `${name}.en` : name;
+  // README 默认是英文，中文版是 README.zh.md；其他文档默认是中文，英文版是 .en.md
+  const id = name === 'README' ? (lang === 'en' ? name : `${name}.zh`) : lang === 'en' ? `${name}.en` : name;
   const entry = await getEntry('docs', id);
   if (!entry?.rendered) throw new Error(`读不到 ${id}.md`);
   const html = entry.rendered.html.replace(/href="([^"]+)"/g, (_, h) => `href="${rewrite(h, lang)}"`);

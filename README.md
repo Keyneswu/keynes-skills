@@ -1,120 +1,120 @@
 # keynes-skills
 
-[English](README.en.md)
+English | [中文](README.zh.md)
 
-我用 AI 时最烦的，是觉得自己问的问题不对、不够专业。专业知识不够，就写不出好的 prompt，也判断不了 AI 的答案对不对。AI 有时走在一条错误的路上，还会一直走下去。
+What bothers me most when I use AI is feeling that my questions are wrong, or not professional enough. Without the expertise, I can't write a good prompt, and I can't tell whether the AI's answer is right. Sometimes the AI goes down a wrong path and just keeps going.
 
-这里收的是我找来应对这些问题的 skill，**大多是别人写的**，每个都标了出处。
+These are the skills I found to deal with that. **Most were written by other people**, and every one is credited.
 
-想看我怎么把它们串起来用，读[我怎么用 AI 做一件事](workflow.md)。
+To see how I put them together, read [How I get one thing done with AI](workflow.en.md).
 
-## 最推荐的四个
+## The four I recommend most
 
-| 名字 | 为什么推荐 |
+| Name | Why |
 |---|---|
-| [微信输入法](tools/wechat-input.md)（强推） | 跟 AI 讲需求直接用说的。识别得很准，中英文混着说也方便 |
-| [Orca](tools/orca.md)（强推） | 在一个窗口里用好几家的 coding agent，还能让强模型指挥其他模型一起做 |
-| [i-have-adhd](https://github.com/ayghri/i-have-adhd) | 让 AI 先说重点，不用在一大段话里找答案 |
-| [OpenSpec](https://github.com/Fission-AI/OpenSpec) | 先把要做什么写成规格，再让 AI 动手。做的人和查的人都照着同一份来 |
+| [WeChat Input](tools/wechat-input.en.md) (top pick) | Just say what you need to the AI. It's very accurate, even when you mix Chinese and English |
+| [Orca](tools/orca.en.md) (top pick) | Use coding agents from several companies in one window, and let a strong model lead the others |
+| [i-have-adhd](https://github.com/ayghri/i-have-adhd) | Makes the AI lead with the point, so you don't dig for the answer in a wall of text |
+| [OpenSpec](https://github.com/Fission-AI/OpenSpec) | Write down what you want as a spec before the AI starts. Whoever builds and whoever checks follow the same one |
 
-## 收录的 skill
+## Skills in this repo
 
-目前都在**试用中**：我觉得对路，但还没用够。
+All of these are **on trial**: they feel right to me, but I haven't used them enough yet.
 
-### 探索：还说不清自己要什么
+### Explore: when you can't say what you want yet
 
-| skill | 什么时候用 | 做什么 |
+| Skill | When to use it | What it does |
 |---|---|---|
-| [in-your-own-words](skills/explore/in-your-own-words/SKILL.md) | 聊了一阵，想确认 AI 和我在同一个频道上 | 让 AI 用自己的话说一遍：你想要什么，要解决什么问题 |
-| [reframe](skills/explore/reframe/SKILL.md) | 知道想做什么，但叫不出专业名字 | 教你 8–12 个专业词，附核实过的链接，再用这些词重写你的描述 |
-| [sharpen](skills/explore/sharpen/SKILL.md) | prompt 写好了，但觉得不够专业 | 补上专业人士会考虑、你没提到的，再重写 prompt。只改 prompt，不执行任务 |
-| [grilling](skills/explore/grilling/SKILL.md) | 有了计划，想看看还有哪里没想到 | 一轮轮追问你，每个问题都附上建议答案，直到没有漏掉的决定 |
-| [prototype](skills/explore/prototype/SKILL.md) | 光靠讨论定不下来，想先看到样子 | 做一个用完就扔的小样：界面给你几种不同的布局，逻辑给你一个能点的网页 |
+| [in-your-own-words](skills/explore/in-your-own-words/SKILL.md) | You've talked for a while and want to know the AI is on the same page | The AI says it back in its own words: what you want and what problem you're solving |
+| [reframe](skills/explore/reframe/SKILL.md) | You know what you want to make but not what it's called | Teaches you 8–12 professional terms with verified links, then rewrites your description with them |
+| [sharpen](skills/explore/sharpen/SKILL.md) | You wrote a prompt but it doesn't feel professional | Adds what a professional would consider and you didn't mention, then rewrites the prompt. It only edits the prompt and doesn't do the task |
+| [grilling](skills/explore/grilling/SKILL.md) | You have a plan and want to find what you missed | Questions you round after round, with a suggested answer each time, until no decision is left out |
+| [prototype](skills/explore/prototype/SKILL.md) | Talking won't settle it and you want to see it first | Makes a throwaway sample: a few different layouts for an interface, or a clickable page for logic |
 
-### 学习：为了做事，先弄懂
+### Learn: understand it so you can do it
 
-| skill | 什么时候用 | 做什么 |
+| Skill | When to use it | What it does |
 |---|---|---|
-| [learn-by-task](skills/learn/learn-by-task/SKILL.md)（自己写的） | 要完成一个具体任务，但看不懂相关的代码或概念。不适合泛泛地学一个主题 | 只讲任务用得到的，简单的直接答，难的才分步讲。默认不考你 |
+| [learn-by-task](skills/learn/learn-by-task/SKILL.md) (my own) | You have a specific task but don't understand the code or ideas behind it. Not for learning a topic in general | Explains only what the task needs. Easy things get a direct answer, hard things go step by step. No quizzes by default |
 
-### 开发：怕 AI 走错路
+### Build: when you worry the AI will go wrong
 
-| skill | 什么时候用 | 做什么 |
+| Skill | When to use it | What it does |
 |---|---|---|
-| [openspec-workflow](skills/dev/openspec-workflow/SKILL.md)（自己写的） | 要做一个新功能，想先说好做成什么样 | 用 [OpenSpec](https://github.com/Fission-AI/OpenSpec) 先写规格，再写代码。告诉你走到哪一步、该检查什么 |
-| [diagnosing-bugs](skills/dev/diagnosing-bugs/SKILL.md) | 出了 bug，怕 AI 上来就乱改 | 先找到能稳定重现 bug 的办法，再列出可能的原因逐个验证，最后才修 |
-| [principle-attack-the-premise](skills/dev/principle-attack-the-premise/SKILL.md) | 同一个思路修了两次还不行 | 先写下并检验共同的前提，再决定怎么修 |
-| [arena](skills/dev/arena/SKILL.md) | 不想被第一版方案带着走 | 几个 AI 各做一版，选一版当底子，再吸收其他版本的长处 |
-| [interrogate](skills/dev/interrogate/SKILL.md) | 代码或方案做好了，不确定对不对 | 几个 AI 来挑错，只留下能跑出证据的问题 |
-| [hold-on](skills/dev/hold-on/SKILL.md)（自己写的） | AI 做得太快，我跟不上了 | 先停手，说清做了什么、为什么做、哪里可能走偏 |
-| [sleep-time](skills/dev/sleep-time/SKILL.md)（自己写的） | 要去睡觉，想让 AI 继续做 | 先把问题一次问完，再做到约定的地方，最后留一份交代 |
-| [swarm](skills/dev/swarm/SKILL.md) | 活很多，而且能分开做 | 分给多个 AI 并行做，最后汇总成一份报告 |
+| [openspec-workflow](skills/dev/openspec-workflow/SKILL.md) (my own) | You're adding a feature and want to agree on the result first | Uses [OpenSpec](https://github.com/Fission-AI/OpenSpec) to write the spec before the code. Tells you which step you're on and what to check |
+| [diagnosing-bugs](skills/dev/diagnosing-bugs/SKILL.md) | There's a bug and you don't want the AI changing things at random | Finds a reliable way to reproduce the bug, lists possible causes, tests them one by one, and only then fixes it |
+| [principle-attack-the-premise](skills/dev/principle-attack-the-premise/SKILL.md) | The same approach has failed twice | Writes down the shared assumption and tests it before deciding how to fix things |
+| [arena](skills/dev/arena/SKILL.md) | You don't want to be led by the first solution | Several AIs each make a version. One becomes the base and takes in the best parts of the others |
+| [interrogate](skills/dev/interrogate/SKILL.md) | The code or plan is done but you're not sure it's right | Several AIs look for faults, and only the ones backed by evidence stay |
+| [hold-on](skills/dev/hold-on/SKILL.md) (my own) | The AI is going too fast and I can't keep up | Stops and explains what it did, why, and where it may have gone off track |
+| [sleep-time](skills/dev/sleep-time/SKILL.md) (my own) | You're going to sleep and want the AI to continue | Asks all its questions at once, works up to the agreed point, then leaves a report |
+| [swarm](skills/dev/swarm/SKILL.md) | There's a lot of work and it can be split | Several AIs work in parallel, then everything is combined into one report |
 
-arena、interrogate 和 swarm 会同时启动多个 AI，用量会明显增加，小事不值得用。几个 AI 意见一致，也不等于答案就对，还是要看证据。
+arena, interrogate and swarm start several AIs at once and use noticeably more quota, so they aren't worth it for small things. And several AIs agreeing doesn't make an answer right. Look at the evidence.
 
-## 安装
+## Install
 
-在 Claude Code 里运行：
+Run this in Claude Code:
 
 ```text
 /plugin marketplace add Keyneswu/keynes-skills
 /plugin install keynes-skills@keynes-skills
 ```
 
-learn-by-task、openspec-workflow、grilling、prototype 和 diagnosing-bugs 可以由 AI 按需启用，其他的都要自己输入命令才会运行，例如：
+The AI can start learn-by-task, openspec-workflow, grilling, prototype and diagnosing-bugs by itself when needed. The others only run when you type the command, for example:
 
 ```text
-/keynes-skills:reframe 我想做一个工具，能记住我问过 AI 什么，下次不用重新解释
+/keynes-skills:reframe I want a tool that remembers what I've asked AI, so I don't have to explain it again
 ```
 
-## 我常用的其他 skill
+## Other skills I use a lot
 
-这些请到原作者那里安装：
+Install these from their authors:
 
-| skill | 我用来做什么 |
+| Skill | What I use it for |
 |---|---|
-| [superpowers](https://github.com/obra/superpowers) | 建议整个插件一起装。我最常用里面的 brainstorming：刚开始讨论一个问题时，先弄清要什么。它还带了写计划、测试、找 bug、代码审核等 skill |
-| [Council of High Intelligence](https://github.com/0xNyk/council-of-high-intelligence) | 让 AI 分头调研、一起讨论哪个方案更合理 |
-| [i-have-adhd](https://github.com/ayghri/i-have-adhd) | 让回答先说重点 |
-| [humanizer-zh](https://github.com/op7418/Humanizer-zh) | 去掉中文里的 AI 味 |
-| [impeccable](https://github.com/pbakaus/impeccable) | 做前端页面：设计、检查和打磨界面 |
-| [agents-md](https://github.com/getsentry/skills/tree/main/skills/agents-md)（Sentry，试用中） | 有了代码以后，写或更新 `AGENTS.md` |
-| [improve-codebase-architecture](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture)（Matt Pocock，试用中） | 项目变大、越改越费劲时，看看模块该怎么重新划分。要和 codebase-design、grilling、domain-modeling 一起装 |
+| [superpowers](https://github.com/obra/superpowers) | Best installed as a whole plugin. I use its brainstorming the most: when I first start on a problem, it works out what I want. It also has skills for planning, testing, debugging and code review |
+| [Council of High Intelligence](https://github.com/0xNyk/council-of-high-intelligence) | Several AIs research separately, then discuss which option makes more sense |
+| [i-have-adhd](https://github.com/ayghri/i-have-adhd) | Answers that start with the point |
+| [humanizer-zh](https://github.com/op7418/Humanizer-zh) | Makes Chinese text sound less like AI |
+| [impeccable](https://github.com/pbakaus/impeccable) | Front-end pages: designing, checking and polishing the interface |
+| [agents-md](https://github.com/getsentry/skills/tree/main/skills/agents-md) (Sentry, on trial) | Writes or updates `AGENTS.md` once there is code |
+| [improve-codebase-architecture](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture) (Matt Pocock, on trial) | When a project has grown and gets harder to change, shows how its modules could be redrawn. Install it with codebase-design, grilling and domain-modeling |
 
-superpowers 在 Claude Code 里这样装：
+Install superpowers in Claude Code like this:
 
 ```text
 /plugin install superpowers@claude-plugins-official
 ```
 
-## 我用的 AI 工具
+## AI tools I use
 
-| 工具 | 解决什么问题 |
+| Tool | What it solves |
 |---|---|
-| [Orca](tools/orca.md) | 订阅了好几家的 coding agent，要同时开很多个 IDE，对话和上下文很难管 |
-| [微信输入法](tools/wechat-input.md) | 跟 AI 讲需求要打很多字，还总是中英文混着说 |
-| [Grok Bot](tools/grok-bot.md) | 有些小事要一直惦记着，比如等电影票降价 |
+| [Orca](tools/orca.en.md) | I subscribe to several coding agents, which means many IDEs open at once and chats that are hard to keep track of |
+| [WeChat Input](tools/wechat-input.en.md) | Explaining things to AI takes a lot of typing, and I keep mixing Chinese and English |
+| [Grok Bot](tools/grok-bot.en.md) | Small things I have to keep in mind, like waiting for a movie ticket to get cheaper |
 
-## 出处和更新
+## Credits and updates
 
-learn-by-task、openspec-workflow、hold-on 和 sleep-time 是我自己写的，其余的来自两位作者，都是 MIT 许可证，原许可证放在各自的文件夹里：
+I wrote learn-by-task, openspec-workflow, hold-on and sleep-time. The rest come from two authors, all under the MIT license, with the original license in each folder:
 
-- Lauren Tan（poteto）的 [pstack](https://github.com/cursor/plugins/tree/main/pstack)：in-your-own-words、reframe、sharpen、principle-attack-the-premise、arena、interrogate、swarm。
-- Matt Pocock 的 [skills](https://github.com/mattpocock/skills)：grilling、prototype、diagnosing-bugs。
+- Lauren Tan (poteto), [pstack](https://github.com/cursor/plugins/tree/main/pstack): in-your-own-words, reframe, sharpen, principle-attack-the-premise, arena, interrogate, swarm.
+- Matt Pocock, [skills](https://github.com/mattpocock/skills): grilling, prototype, diagnosing-bugs.
 
-其中：
+Of these:
 
-- **有改动**：arena、interrogate、swarm。原文是为 Cursor 写的，我改成了 Claude Code 能用的写法。
-- **原样复制**：其余的都没改。
+- **Changed**: arena, interrogate and swarm. The originals were written for Cursor, and I adapted them for Claude Code.
+- **Copied as is**: all the others.
 
-具体版本和改动见 [sources.json](sources.json)。检查上游有没有更新：
+Exact versions and changes are in [sources.json](sources.json). To check for upstream updates:
 
 ```bash
 python scripts/check-upstream.py
 ```
 
-它只报告，不会改文件。
+It only reports. It doesn't change any files.
 
-## 许可证
+## License
 
-本仓库自己的内容使用 [MIT](LICENSE)，收录的 skill 遵循各自的许可证。
+My own content in this repo is under [MIT](LICENSE). The skills by others keep their own licenses.
