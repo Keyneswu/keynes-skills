@@ -12,7 +12,7 @@
 .scene .fade { opacity: .45; } .scene .fade-late { opacity: .3; } .scene .out { opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .js .scene:not(.play) :is(.in, .draw, .rise) { opacity: 0; }
+  .js .window:not(.done) .scene:not(.play) :is(.in, .draw, .rise) { opacity: 0; }
   .play :is(.in, .draw, .rise, .snap, .grow, .tilt, .fade, .fade-late, .out) { animation: s-in .5s calc(var(--i) * .22s) cubic-bezier(.16, 1, .3, 1) both; transform-box: fill-box; }
   .play .draw { stroke-dasharray: 1; animation: s-draw .6s calc(var(--i) * .22s) cubic-bezier(.45, 0, .2, 1) both; }
   .play .rise { animation: s-rise .7s calc(var(--i) * .22s) cubic-bezier(.16, 1, .3, 1) both; }

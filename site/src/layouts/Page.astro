@@ -7,9 +7,11 @@ interface Props { lang: Lang; path: string; title: string; description: string }
 const { lang, path, title, description } = Astro.props;
 const t = ui[lang], other: Lang = lang === 'en' ? 'zh' : 'en';
 const here = (p: string) => (path === p ? 'page' : undefined);
+// 工作流和 skill 两页互相提前加载，切换时滑过去
+const peer = path === '/' ? url(lang, '/skills/') : path === '/skills/' ? url(lang) : null;
 ---
 <!doctype html>
-<html lang={lang === 'en' ? 'en' : 'zh-CN'}>
+<html lang={lang === 'en' ? 'en' : 'zh-CN'} data-page={path}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -53,6 +55,26 @@ const here = (p: string) => (path === p ? 'page' : undefined);
         c.toggle('dark', saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
       })();
     </script>
+    {peer && <script is:inline type="speculationrules" set:html={JSON.stringify({ prerender: [{ urls: [peer], eagerness: 'immediate' }] })} />}
+    <script is:inline define:vars={{ peer }}>
+      // 只有这两页互相切换时才播过渡动画，其他跳转照常
+      addEventListener('pagereveal', ({ viewTransition }) => {
+        if (!viewTransition) return;
+        viewTransition.ready.catch(() => {}); // 跳过动画时会报一个无关紧要的错
+        const from = window.navigation?.activation?.from?.url || document.referrer;
+        if (!peer || location.hash || !from || new URL(from).pathname !== peer) return viewTransition.skipTransition();
+        document.documentElement.classList.add('switched');
+        // 动画播放时，浏览器会把点击挡在外面：这时点了就马上结束动画，再把点击交给下面的链接或按钮
+        const pass = ({ clientX, clientY }) => {
+          viewTransition.finished.then(() => document.elementFromPoint(clientX, clientY)?.closest('a, button')?.click());
+          viewTransition.skipTransition();
+        };
+        addEventListener('click', pass, { once: true });
+        viewTransition.finished.then(() => removeEventListener('click', pass));
+      });
+      // 不支持后台预渲染的浏览器，先把另一页下载好
+      if (peer && !HTMLScriptElement.supports?.('speculationrules')) addEventListener('load', () => fetch(peer).catch(() => {}));
+    </script>
   </head>
   <body data-copy={t.copy} data-copied={t.copied} data-copy-fail={t.copyFail} data-prompt={t.prompt}>
     <DotField />
@@ -61,8 +83,8 @@ const here = (p: string) => (path === p ? 'page' : undefined);
     <header class="wrap">
       <a class="brand" href={url(lang)}>{siteName}</a>
       <nav>
-        <a href={url(lang)} aria-current={here('/')}>{t.workflow}</a>
-        <a href={url(lang, '/skills/')} aria-current={here('/skills/')}>{t.skills}</a>
+        <a href={url(lang)} aria-current={here('/')}>{t.workflow}{here('/') && <i class="tab" />}</a>
+        <a href={url(lang, '/skills/')} aria-current={here('/skills/')}>{t.skills}{here('/skills/') && <i class="tab" />}</a>
       </nav>
       <a class="lang" href={url(other, path)} hreflang={other === 'en' ? 'en' : 'zh-CN'} aria-label={t.otherLangLabel}>{t.otherLang}</a>
       <button class="theme" type="button" role="switch" aria-label={t.theme} aria-checked="false"><span aria-hidden="true">
@@ -81,7 +103,11 @@ const here = (p: string) => (path === p ? 'page' : undefined);
 <style>
   header { display: flex; align-items: center; gap: 12px 22px; padding: 28px 0; font-size: .95rem; }
   .brand { margin-right: auto; font-weight: 700; color: var(--brand); } nav { display: flex; gap: 22px; }
-  nav a { padding: 4px 0; color: var(--text-muted); border-bottom: 1px solid transparent; transition: color .2s; } nav a:hover, nav [aria-current] { color: var(--brand); } nav [aria-current] { border-color: var(--brand); }
+  header { view-transition-name: header; }
+  nav a { position: relative; padding: 4px 0 5px; color: var(--text-muted); transition: color .2s; } nav a:hover, nav [aria-current] { color: var(--brand); }
+  /* 可点范围比字大一圈，两个词之间不留空隙 */
+  nav a::after { content: ''; position: absolute; inset: -8px -11px; }
+  .tab { position: absolute; inset: auto 0 0; height: 2px; border-radius: 1px; background: var(--brand); view-transition-name: tab; }
   .lang { min-width: 34px; padding: 1px 8px; border: 1px solid var(--divider); border-radius: 8px; background: var(--surface); text-align: center; font-size: .85rem; font-weight: 500; } .lang:hover { border-color: var(--brand); }
   .theme { position: relative; flex-shrink: 0; width: 42px; height: 24px; padding: 0; border: 1px solid var(--divider); border-radius: 12px; background: var(--surface); } .theme:hover { border-color: var(--brand); } .theme::after { content: ''; position: absolute; inset: -10px -4px; }
   .theme span { position: absolute; inset: 2px auto auto 2px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--background); color: var(--text-muted); box-shadow: 0 1px 3px rgb(0 0 0 / 18%); transition: transform .2s; }

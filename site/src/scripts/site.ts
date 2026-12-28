@@ -7,14 +7,16 @@ const words = document.body.dataset;
 const toggle = document.querySelector<HTMLButtonElement>('.theme')!;
 const system = matchMedia('(prefers-color-scheme: dark)');
 const setTheme = (dark: boolean) => { root.classList.toggle('dark', dark); toggle.setAttribute('aria-checked', String(dark)); };
-let chosen = false;
-try { chosen = !!localStorage.getItem('theme'); } catch { /* 存不了就只在这一页生效 */ }
-setTheme(root.classList.contains('dark'));
-system.addEventListener('change', (e) => { if (!chosen) setTheme(e.matches); });
+let chosen: string | null = null;
+const readTheme = () => { try { chosen = localStorage.getItem('theme') ?? chosen; } catch { /* 存不了就只在这一页生效 */ } setTheme(chosen ? chosen === 'dark' : system.matches); };
+readTheme();
+system.addEventListener('change', readTheme);
+// 这一页可能是提前加载好的，或是后退回来的，显示前再对一次主题
+for (const e of ['pagereveal', 'pageshow']) addEventListener(e, readTheme);
 toggle.onclick = () => {
   const dark = !root.classList.contains('dark');
-  chosen = true; setTheme(dark);
-  try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch { /* 同上 */ }
+  chosen = dark ? 'dark' : 'light'; setTheme(dark);
+  try { localStorage.setItem('theme', chosen); } catch { /* 同上 */ }
 };
 
 // 切换语言时停在同一节：两种语言的标题顺序一致，用序号对应
@@ -67,15 +69,23 @@ function type(win: Element) {
 }
 all('main table').forEach((t) => { const d = document.createElement('div'); d.className = 'table'; t.replaceWith(d); d.append(t); });
 
-// 图解：第一次进入视野时播一遍，之后不再重播
+// 图解：第一次进入视野时播一遍，之后不再重播；切到另一页再回来也不重播
+const windows = all<HTMLElement>('.window'), key = `seen:${location.pathname}`, played = new Set<number>();
+try { for (const i of JSON.parse(sessionStorage.getItem(key) ?? '[]')) played.add(i); } catch { /* 记不住就重播 */ }
 const cards = all<HTMLElement>('.window:not(.say)');
 const seen = new IntersectionObserver((es) => es.forEach(({ isIntersecting, target }) => {
   if (!isIntersecting) return;
   seen.unobserve(target);
+  played.add(windows.indexOf(target as HTMLElement));
+  try { sessionStorage.setItem(key, JSON.stringify([...played])); } catch { /* 同上 */ }
   if (target.classList.contains('say')) type(target);
   else { target.classList.add('in'); const s = target.querySelector('.scene'); if (s) s.classList.add('play'); }
 }), { rootMargin: '0px 0px -10% 0px' });
-all('.window').forEach((w) => { if (!w.classList.contains('say')) w.classList.add('reveal'); seen.observe(w); });
+windows.forEach((w, i) => {
+  if (played.has(i)) { w.classList.add('done'); all('.ch', w).forEach((c) => c.classList.add('in')); return; }
+  if (!w.classList.contains('say')) w.classList.add('reveal');
+  seen.observe(w);
+});
 
 cards.forEach((card) => {
   card.addEventListener('pointermove', (e) => {
