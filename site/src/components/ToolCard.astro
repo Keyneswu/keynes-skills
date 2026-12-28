@@ -1,5 +1,5 @@
 ---
-// 微信输入法、Orca 和 Grok Bot 的大图解，画布 440×230
+// 工具图解，画布 440×230
 import type { Item } from '../lib/readme';
 import { ui, type Lang } from '../lib/i18n';
 interface Props { item: Item; lang: Lang }
@@ -29,6 +29,21 @@ const agents = ['Claude Code', 'Codex', 'Antigravity', 'Grok Build'];
       {[104, 146, 188].map((y, i) => <circle class="go" r="4.5" style={`--k:${i};offset-path:path("M136 146C190 146 190 ${y} 244 ${y}")`} />)}
       <rect class="pick" x="30" y="122" width="106" height="48" rx="10" /><text class="on-pick big" x="83" y="152" text-anchor="middle">{en ? 'Lead' : '指挥'}</text>
       {[104, 146, 188].map((y, i) => <g class="worker" style={`--k:${i}`}><rect x="246" y={y - 16} width="166" height="32" rx="8" /><rect class="fill" x="258" y={y - 3} width="142" height="6" rx="3" /></g>)}
+    </>}
+    {kind === 'context7' && <>
+      <text class="dim" x="32" y="40">{en ? 'Project' : '项目版本'}</text>
+      <rect x="32" y="87" width="115" height="56" rx="10" />
+      <text class="big" x="89" y="121" text-anchor="middle">Astro 7</text>
+      <path class="draw strong" pathLength="1" style="--i:1" d="M147 115H161Q177 115 177 131V145Q177 161 193 161H217m-9-9 9 9-9 9" />
+      <text class="dim" x="228" y="40">{en ? 'Documentation' : '查找文档'}</text>
+      {[5, 6, 7].map((v, i) => <g class="in" style={`--i:${i + 2}`} transform={`translate(228 ${52 + i * 46})`}>
+        <rect width="180" height="34" rx="7" />
+        <text x="14" y="22">v{v}</text>
+        <path class="thin" d="M60 13h72M60 21h48" />
+      </g>)}
+      <g class="in" style="--i:6"><rect class="pick" x="228" y="144" width="180" height="34" rx="7" />
+        <text class="on-pick" x="242" y="166">v7 · {en ? 'Default locale' : '默认语言'}</text>
+      </g>
     </>}
     {kind === 'grok-bot' && <>
       <path class="thin" stroke-dasharray="4 6" d="M30 150H410" /><text class="dim" x="30" y="172">{en ? 'Tell me below ¥40' : '低于 40 元告诉我'}</text>

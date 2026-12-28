@@ -17,6 +17,8 @@ const end = lang === 'en' ? '.' : '。';
   <h1 class="title">{t.skills}<span>{t.skillsLead}</span></h1>
   <p class="read lead">{t.skillsSee}{lang === 'en' && ' '}<a class="link" href={url(lang)}>{flow.title}</a>{end}</p>
 
+  <p class="read"><a class="link" href="#install">{t.installAgent}</a></p>
+
   <h2 class="section" id="favorites">{t.favorites}</h2>
   <p class="read">{t.favoritesNote}</p>
   <div class="cards">{favorites.map((s) => <SkillCard item={s} lang={lang} id={s.name.split(' ')[0].toLowerCase()} />)}</div>

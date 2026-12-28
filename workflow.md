@@ -26,6 +26,8 @@ B 和 C 到底有什么区别？我没看懂。举个例子。
 
 ## 2. 查清楚
 
+如果只是想知道某个功能在我用的版本里怎么写，我会让 AI 先用 [Context7](tools/context7.md) 查文档。
+
 遇到拿不准的选择，或者要调研好几个仓库时，我用 [council](https://github.com/0xNyk/council-of-high-intelligence)。只让一个 AI 看，经常会漏掉对我很重要的功能。
 
 关键是让它们**先各想各的，再讨论**，不然容易互相附和：

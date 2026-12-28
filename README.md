@@ -8,6 +8,8 @@ These are the skills I found to deal with that. **Most were written by other peo
 
 To see how I put them together, read [How I get one thing done with AI](workflow.en.md).
 
+[Install with an agent](#install)
+
 ## The four I recommend most
 
 | Name | Why |
@@ -54,18 +56,16 @@ arena, interrogate and swarm start several AIs at once and use noticeably more q
 
 ## Install
 
-Run this in Claude Code:
+Copy this into an agent with access to local files, such as Claude Code or Codex. Only bundled skills are included. Other recommended tools and plugins are separate.
 
 ```text
-/plugin marketplace add Keyneswu/keynes-skills
-/plugin install keynes-skills@keynes-skills
+Install skills from https://github.com/Keyneswu/keynes-skills for the current agent across my projects.
+Use only directories in the skills array in .claude-plugin/plugin.json. Keep all files and manual-only settings.
+Check existing installations first. Skip name conflicts and skills whose manual-only settings you cannot preserve. Explain why and never overwrite.
+Do not run repo scripts or invoke skills. Verify against the list and report what was installed or skipped, whether I need to restart, and how to invoke reframe.
 ```
 
-The AI can start learn-by-task, openspec-workflow, grilling, prototype and diagnosing-bugs by itself when needed. The others only run when you type the command, for example:
-
-```text
-/keynes-skills:reframe I want a tool that remembers what I've asked AI, so I don't have to explain it again
-```
+Once installed, invoke `reframe` as your agent suggests. Try “I want a tool that remembers what I’ve asked AI so I don’t have to explain it again.”
 
 ## Other skills I use a lot
 
@@ -81,18 +81,13 @@ Install these from their authors:
 | [agents-md](https://github.com/getsentry/skills/tree/main/skills/agents-md) (Sentry, on trial) | Writes or updates `AGENTS.md` once there is code |
 | [improve-codebase-architecture](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture) (Matt Pocock, on trial) | When a project has grown and gets harder to change, shows how its modules could be redrawn. Install it with codebase-design, grilling and domain-modeling |
 
-Install superpowers in Claude Code like this:
-
-```text
-/plugin install superpowers@claude-plugins-official
-```
-
 ## AI tools I use
 
 | Tool | What it solves |
 |---|---|
 | [Orca](tools/orca.en.md) | I subscribe to several coding agents, which means many IDEs open at once and chats that are hard to keep track of |
 | [WeChat Input](tools/wechat-input.en.md) | Explaining things to AI takes a lot of typing, and I keep mixing Chinese and English |
+| [Context7](tools/context7.en.md) | I ask AI to look up the docs for the version my project uses |
 | [Grok Bot](tools/grok-bot.en.md) | Small things I have to keep in mind, like waiting for a movie ticket to get cheaper |
 
 ## Credits and updates
@@ -105,7 +100,7 @@ I wrote learn-by-task, openspec-workflow, hold-on and sleep-time. The rest come 
 Of these:
 
 - **Changed**: arena, interrogate and swarm. The originals were written for Cursor, and I adapted them for Claude Code.
-- **Copied as is**: all the others.
+- **Invocation settings**: all seven pstack skills include a manual-only Codex configuration. Only the three above have edits to their instructions. Matt’s skills are unchanged.
 
 Exact versions and changes are in [sources.json](sources.json). To check for upstream updates:
 

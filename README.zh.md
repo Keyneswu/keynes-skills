@@ -8,6 +8,8 @@
 
 想看我怎么把它们串起来用，读[我怎么用 AI 做一件事](workflow.md)。
 
+[让 Agent 帮我安装](#安装)
+
 ## 最推荐的四个
 
 | 名字 | 为什么推荐 |
@@ -54,18 +56,16 @@ arena、interrogate 和 swarm 会同时启动多个 AI，用量会明显增加�
 
 ## 安装
 
-在 Claude Code 里运行：
+复制给能操作本机文件的 Agent，比如 Claude Code 或 Codex。只装仓库收录的 skill，其他推荐的工具和插件需要另装。
 
 ```text
-/plugin marketplace add Keyneswu/keynes-skills
-/plugin install keynes-skills@keynes-skills
+请从 https://github.com/Keyneswu/keynes-skills 为当前 Agent 安装 skill，供我在所有项目中使用。
+只装 .claude-plugin/plugin.json 的 skills 清单里的目录，保留全部文件和手动调用设置。
+先检查已有安装。遇到重名或无法保留手动调用设置时，跳过该项并说明原因，不要覆盖。
+不要运行仓库脚本或触发 skill。装完核对清单，告诉我装了哪些、跳过了哪些、是否需要重启，以及怎么调用 reframe。
 ```
 
-learn-by-task、openspec-workflow、grilling、prototype 和 diagnosing-bugs 可以由 AI 按需启用，其他的都要自己输入命令才会运行，例如：
-
-```text
-/keynes-skills:reframe 我想做一个工具，能记住我问过 AI 什么，下次不用重新解释
-```
+装好后，按 Agent 给出的方式调用 `reframe`，试着说「我想做一个工具，能记住我问过 AI 什么，下次不用重新解释」。
 
 ## 我常用的其他 skill
 
@@ -81,18 +81,13 @@ learn-by-task、openspec-workflow、grilling、prototype 和 diagnosing-bugs 可
 | [agents-md](https://github.com/getsentry/skills/tree/main/skills/agents-md)（Sentry，试用中） | 有了代码以后，写或更新 `AGENTS.md` |
 | [improve-codebase-architecture](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture)（Matt Pocock，试用中） | 项目变大、越改越费劲时，看看模块该怎么重新划分。要和 codebase-design、grilling、domain-modeling 一起装 |
 
-superpowers 在 Claude Code 里这样装：
-
-```text
-/plugin install superpowers@claude-plugins-official
-```
-
 ## 我用的 AI 工具
 
 | 工具 | 解决什么问题 |
 |---|---|
 | [Orca](tools/orca.md) | 订阅了好几家的 coding agent，要同时开很多个 IDE，对话和上下文很难管 |
 | [微信输入法](tools/wechat-input.md) | 跟 AI 讲需求要打很多字，还总是中英文混着说 |
+| [Context7](tools/context7.md) | 想知道项目用的这个版本怎么写，让 AI 先查文档 |
 | [Grok Bot](tools/grok-bot.md) | 有些小事要一直惦记着，比如等电影票降价 |
 
 ## 出处和更新
@@ -105,7 +100,7 @@ learn-by-task、openspec-workflow、hold-on 和 sleep-time 是我自己写的，
 其中：
 
 - **有改动**：arena、interrogate、swarm。原文是为 Cursor 写的，我改成了 Claude Code 能用的写法。
-- **原样复制**：其余的都没改。
+- **调用设置**：pstack 的 7 个 skill 都加了 Codex 手动调用配置。除上面三个外，正文未改。Matt 的 skill 原样复制。
 
 具体版本和改动见 [sources.json](sources.json)。检查上游有没有更新：
 

@@ -26,6 +26,8 @@ Some things can't be settled by talking. You have to see them. That's when I use
 
 ## 2. Look into it
 
+When I need to know how a feature works in the version I use, I ask AI to check the docs with [Context7](tools/context7.en.md) first.
+
 When I'm unsure about a choice, or need to study several repos, I use [council](https://github.com/0xNyk/council-of-high-intelligence). A single AI often misses features that matter a lot to me.
 
 The key is to have them **think separately first, then discuss**. Otherwise they tend to just agree with each other:
