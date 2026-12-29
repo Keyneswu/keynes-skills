@@ -28,14 +28,18 @@ Some things can't be settled by talking. You have to see them. That's when I use
 
 When I need to know how a feature works in the version I use, I ask AI to check the docs with [Context7](tools/context7.en.md) first.
 
-When I'm unsure about a choice, or need to study several repos, I use [council](https://github.com/0xNyk/council-of-high-intelligence). A single AI often misses features that matter a lot to me.
+When I asked several agents to vote, I kept getting the same winner. I still couldn't tell where each option fell short. Now I use [dispatching-parallel-agents](https://github.com/obra/superpowers/tree/main/skills/dispatching-parallel-agents) from Superpowers to split up the research.
 
-The key is to have them **think separately first, then discuss**. Otherwise they tend to just agree with each other:
+I give each agent a question it can answer independently. I ask for scores and a discussion in the prompt. For the reminder tool, I'd try this.
 
 ```text
-Use council to look into this. Bring in a few Claude Opus and a few GPT Astra,
-all on high effort. Think independently first, then discuss,
-and give me one conclusion and a plan.
+Compare a shared calendar with a reminder bot. Have one agent check
+who gets notified, another check setup effort, and a third check upkeep.
+Each agent should score both options on its own criterion from 1 to 5.
+Higher is better. Give evidence for each score. Mark unknowns as unknown.
+Then share the findings and discuss disagreements. Can either option
+remind only people who haven't submitted? That's a requirement.
+Don't pick a winner by vote.
 ```
 
 ## 3. What do I need to build?

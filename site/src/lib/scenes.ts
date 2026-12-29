@@ -17,7 +17,12 @@ const bubble = (x: number, y: number, w: number, h: number, cls = '', i = 0) => 
 export const scenes: Record<string, (t: (zh: string, en: string) => string) => string> = {
   superpowers: (t) => bubble(30, 14, 178, 34) + text(44, 36, t('你更想要哪一种？', 'Which one do you want?'), '', 0, 'start')
     + ['A', 'B', 'C'].map((l, k) => box(110 + k * 64, 74, 52, 52, k === 1 ? 'pick' : 'in', 2 + k) + text(136 + k * 64, 105, l, k === 1 ? 'on-pick big' : 'in big', 2 + k)).join(''),
-  'Council of High Intelligence': () => [[60, 30], [60, 120], [160, 18], [160, 132], [260, 30], [260, 120]].map(([x, y], k) => path(`M${x} ${y}L160 75`, 'draw', 3 + k * .4) + dot(x, y, 11, 'in node', k * .4)).join('') + dot(160, 75, 17, 'pick', 6) + ok(159, 75, 7),
+  'dispatching-parallel-agents': (t) => box(8, 57, 66, 36, 'chosen') + text(41, 80, t('分工', 'Assign'))
+    + [t('对象', 'Reach'), t('设置', 'Setup'), t('维护', 'Upkeep')].map((label, k) => {
+      const y = 27 + k * 48;
+      return path(`M74 75H92V${y}H114`, 'draw', 1) + box(114, y - 16, 88, 32, 'in', 2 + k)
+        + text(158, y + 5, label, 'in', 2 + k) + path(`M202 ${y}H220V75H238`, 'draw', 5);
+    }).join('') + box(238, 57, 74, 36, 'pick', 6) + text(275, 80, t('讨论', 'Discuss'), 'on-pick', 6),
   'i-have-adhd': (t) => rows(40, 62, [240, 216, 232, 150], 17, 'row fade', 1, .3) + box(36, 18, 178, 26, 'pick rise', 3) + text(50, 36, t('重点放在最前面', 'The point comes first'), 'on-pick rise', 3, 'start'),
   OpenSpec: (t) => box(24, 26, 92, 98, 'chosen') + text(70, 53, t('规格', 'Spec'), 'big') + rows(40, 72, [60, 46, 54], 16, 'row', 0, .5) + arrow(124, 52, 62, 3) + arrow(124, 98, 62, 3)
     + box(196, 30, 100, 40, 'in', 4) + text(246, 55, t('做的人', 'Builder'), 'in', 4) + box(196, 80, 100, 40, 'in', 4) + text(246, 105, t('查的人', 'Checker'), 'in', 4),

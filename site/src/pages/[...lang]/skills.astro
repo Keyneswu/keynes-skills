@@ -21,7 +21,7 @@ const end = lang === 'en' ? '.' : '。';
 
   <h2 class="section" id="favorites">{t.favorites}</h2>
   <p class="read">{t.favoritesNote}</p>
-  <div class="cards">{favorites.map((s) => <SkillCard item={s} lang={lang} id={s.name.split(' ')[0].toLowerCase()} />)}</div>
+  <div class="cards">{favorites.map((s) => <SkillCard favorite item={s} lang={lang} id={s.name.split(' ')[0].toLowerCase()} />)}</div>
 
   <h2 class="section">{t.trials}</h2>
   <p class="read">{t.trialsNote}{lang === 'en' && ' '}<a class="link" href="#install">{t.installAll}</a>{end}</p>

@@ -75,7 +75,7 @@ arena、interrogate、swarm 和 stand-on-shoulders 可能会同时启动多个 A
 | skill | 我用来做什么 |
 |---|---|
 | [superpowers](https://github.com/obra/superpowers) | 建议整个插件一起装。我最常用里面的 brainstorming：刚开始讨论一个问题时，先弄清要什么。它还带了写计划、测试、找 bug、代码审核等 skill |
-| [Council of High Intelligence](https://github.com/0xNyk/council-of-high-intelligence) | 拿不准该用现成工具还是自己写时，让几个 AI 独立调研，再一起讨论 |
+| [dispatching-parallel-agents](https://github.com/obra/superpowers/tree/main/skills/dispatching-parallel-agents) | Superpowers 里的并行分工。把能分开查的问题交给不同子代理，再让它们讨论分歧 |
 | [i-have-adhd](https://github.com/ayghri/i-have-adhd) | 让回答先说重点 |
 | [humanizer-zh](https://github.com/op7418/Humanizer-zh) | 去掉中文里的 AI 味 |
 | [impeccable](https://github.com/pbakaus/impeccable) | 做前端页面：设计、检查和打磨界面 |

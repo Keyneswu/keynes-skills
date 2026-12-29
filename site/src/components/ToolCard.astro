@@ -7,7 +7,7 @@ const { item, lang } = Astro.props;
 const t = ui[lang], en = lang === 'en';
 const kind = item.href.match(/tools\/([\w-]+)/)![1];
 const wave = [10, 22, 38, 26, 52, 70, 44, 60, 82, 56, 34, 62, 46, 26, 40, 18, 28, 12];
-const said = ['用', ' council ', '去', ' review ', '这个仓库'];
+const said = ['用', ' Codex ', '去', ' review ', '这个仓库'];
 const agents = ['Claude Code', 'Codex', 'Antigravity', 'Grok Build'];
 ---
 <article class="window tool">

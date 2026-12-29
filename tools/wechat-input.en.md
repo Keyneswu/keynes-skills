@@ -6,7 +6,7 @@ When I tell AI what I need, I often just speak, using [WeChat Input](https://z.w
 
 Explaining something clearly to AI can take a lot of typing. When typing gets tiring, I write less, and leave out the background and my reasoning.
 
-I also mix Chinese and English when I talk about tech, like "用 council 去 review 这个仓库" ("use council to review this repo"). Typing that means switching keyboards back and forth.
+I also mix Chinese and English when I talk about tech, like "用 Codex 去 review 这个仓库" ("use Codex to review this repo"). Typing that means switching keyboards back and forth.
 
 ## How I use it
 

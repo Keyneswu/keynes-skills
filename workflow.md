@@ -28,13 +28,17 @@ B 和 C 到底有什么区别？我没看懂。举个例子。
 
 如果只是想知道某个功能在我用的版本里怎么写，我会让 AI 先用 [Context7](tools/context7.md) 查文档。
 
-遇到拿不准的选择，或者要调研好几个仓库时，我用 [council](https://github.com/0xNyk/council-of-high-intelligence)。只让一个 AI 看，经常会漏掉对我很重要的功能。
+之前让几个 AI 投票，每次都是同一个方案赢。我还是不知道每个方案到底差在哪。现在我用 Superpowers 里的 [dispatching-parallel-agents](https://github.com/obra/superpowers/tree/main/skills/dispatching-parallel-agents)，自己分配调研任务。
 
-关键是让它们**先各想各的，再讨论**，不然容易互相附和：
+我先把能独立查的问题拆开。要让它们打分、讨论，我会在提示里单独说清楚。拿提醒工具举个例子。
 
 ```text
-用 council 研究这个问题。调几个 Claude Opus 和几个 GPT Astra，
-都用 high 思考强度，先独立思考，再一起讨论，最后给我一个结论和方案。
+比较共享日历和提醒机器人。派三个子代理，分别查提醒对象、
+设置难度、日常维护这三件事。
+各自按负责的那一项给两个方案打 1 到 5 分，越高越好。
+给出打分依据，查不到就写未知。
+再交换结果，讨论分歧。能不能只提醒没交的人是硬要求。
+不要投票选赢家。
 ```
 
 ## 3. 哪些得自己做？

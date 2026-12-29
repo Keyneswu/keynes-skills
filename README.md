@@ -75,7 +75,7 @@ Install these from their authors:
 | Skill | What I use it for |
 |---|---|
 | [superpowers](https://github.com/obra/superpowers) | Best installed as a whole plugin. I use its brainstorming the most: when I first start on a problem, it works out what I want. It also has skills for planning, testing, debugging and code review |
-| [Council of High Intelligence](https://github.com/0xNyk/council-of-high-intelligence) | When I’m torn between using an existing tool and building my own, several AIs research independently, then compare notes |
+| [dispatching-parallel-agents](https://github.com/obra/superpowers/tree/main/skills/dispatching-parallel-agents) | Part of Superpowers. I give each agent a separate question to investigate, then ask them to discuss where they disagree |
 | [i-have-adhd](https://github.com/ayghri/i-have-adhd) | Answers that start with the point |
 | [humanizer-zh](https://github.com/op7418/Humanizer-zh) | Makes Chinese text sound less like AI |
 | [impeccable](https://github.com/pbakaus/impeccable) | Front-end pages: designing, checking and polishing the interface |
