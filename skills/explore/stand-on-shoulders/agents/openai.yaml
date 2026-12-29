@@ -1,0 +1,6 @@
+interface:
+  display_name: "Stand on Shoulders"
+  short_description: "开工前调研开源项目、论文和工具，判断哪些能复用、哪些值得自己做"
+  default_prompt: "用 $stand-on-shoulders 调研离线笔记搜索，看看已有方案能解决哪些问题。"
+policy:
+  allow_implicit_invocation: false

@@ -31,6 +31,7 @@
 | [reframe](skills/explore/reframe/SKILL.md) | 知道想做什么，但叫不出专业名字 | 教你 8–12 个专业词，附核实过的链接，再用这些词重写你的描述 |
 | [sharpen](skills/explore/sharpen/SKILL.md) | prompt 写好了，但觉得不够专业 | 补上专业人士会考虑、你没提到的，再重写 prompt。只改 prompt，不执行任务 |
 | [grilling](skills/explore/grilling/SKILL.md) | 有了计划，想看看还有哪里没想到 | 一轮轮追问你，每个问题都附上建议答案，直到没有漏掉的决定 |
+| [stand-on-shoulders](skills/explore/stand-on-shoulders/SKILL.md)（自己写的） | 准备做新功能，想看看别人是怎么做的 | 对照开源项目、论文和工具，建议哪些直接用、哪些扩展、哪些借鉴、哪些自己做 |
 | [prototype](skills/explore/prototype/SKILL.md) | 光靠讨论定不下来，想先看到样子 | 做一个用完就扔的小样：界面给你几种不同的布局，逻辑给你一个能点的网页 |
 
 ### 学习：为了做事，先弄懂
@@ -48,11 +49,11 @@
 | [principle-attack-the-premise](skills/dev/principle-attack-the-premise/SKILL.md) | 同一个思路修了两次还不行 | 先写下并检验共同的前提，再决定怎么修 |
 | [arena](skills/dev/arena/SKILL.md) | 不想被第一版方案带着走 | 几个 AI 各做一版，选一版当底子，再吸收其他版本的长处 |
 | [interrogate](skills/dev/interrogate/SKILL.md) | 代码或方案做好了，不确定对不对 | 几个 AI 来挑错，只留下能跑出证据的问题 |
-| [hold-on](skills/dev/hold-on/SKILL.md)（自己写的） | AI 做得太快，我跟不上了 | 先停手，说清做了什么、为什么做、哪里可能走偏 |
+| [hold-on](skills/dev/hold-on/SKILL.md)（自己写的） | 跟不上进度，或想推倒重来 | 先停手，讲清进度和原因。想换方向时，再查哪些要求变了、什么还能复用 |
 | [sleep-time](skills/dev/sleep-time/SKILL.md)（自己写的） | 要去睡觉，想让 AI 继续做 | 先把问题一次问完，再做到约定的地方，最后留一份交代 |
 | [swarm](skills/dev/swarm/SKILL.md) | 活很多，而且能分开做 | 分给多个 AI 并行做，最后汇总成一份报告 |
 
-arena、interrogate 和 swarm 会同时启动多个 AI，用量会明显增加，小事不值得用。几个 AI 意见一致，也不等于答案就对，还是要看证据。
+arena、interrogate、swarm 和 stand-on-shoulders 可能会同时启动多个 AI，用量会明显增加，小事不值得用。几个 AI 意见一致，也不等于答案就对，还是要看证据。
 
 ## 安装
 
@@ -74,7 +75,7 @@ arena、interrogate 和 swarm 会同时启动多个 AI，用量会明显增加�
 | skill | 我用来做什么 |
 |---|---|
 | [superpowers](https://github.com/obra/superpowers) | 建议整个插件一起装。我最常用里面的 brainstorming：刚开始讨论一个问题时，先弄清要什么。它还带了写计划、测试、找 bug、代码审核等 skill |
-| [Council of High Intelligence](https://github.com/0xNyk/council-of-high-intelligence) | 让 AI 分头调研、一起讨论哪个方案更合理 |
+| [Council of High Intelligence](https://github.com/0xNyk/council-of-high-intelligence) | 拿不准该用现成工具还是自己写时，让几个 AI 独立调研，再一起讨论 |
 | [i-have-adhd](https://github.com/ayghri/i-have-adhd) | 让回答先说重点 |
 | [humanizer-zh](https://github.com/op7418/Humanizer-zh) | 去掉中文里的 AI 味 |
 | [impeccable](https://github.com/pbakaus/impeccable) | 做前端页面：设计、检查和打磨界面 |
@@ -92,7 +93,7 @@ arena、interrogate 和 swarm 会同时启动多个 AI，用量会明显增加�
 
 ## 出处和更新
 
-learn-by-task、openspec-workflow、hold-on 和 sleep-time 是我自己写的，其余的来自两位作者，都是 MIT 许可证，原许可证放在各自的文件夹里：
+stand-on-shoulders、learn-by-task、openspec-workflow、hold-on 和 sleep-time 是我自己写的，其余的来自两位作者，都是 MIT 许可证，原许可证放在各自的文件夹里：
 
 - Lauren Tan（poteto）的 [pstack](https://github.com/cursor/plugins/tree/main/pstack)：in-your-own-words、reframe、sharpen、principle-attack-the-premise、arena、interrogate、swarm。
 - Matt Pocock 的 [skills](https://github.com/mattpocock/skills)：grilling、prototype、diagnosing-bugs。

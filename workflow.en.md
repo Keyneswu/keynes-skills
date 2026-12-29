@@ -2,7 +2,7 @@
 
 In one sentence: **a strong model does the thinking, fast and cheap models do the building, and a model from a different company does the checking.**
 
-Models from different companies now write code about equally well. What makes the difference is whether you thought it through, and whether anyone really checked the result.
+I recently changed my tech stack. The most useful question I asked was simple. Does the requirement that ruled out an existing tool still apply?
 
 Here is the whole process on a made-up example: **people in my study group keep forgetting to hand in their part, so I want a reminder tool.**
 
@@ -38,7 +38,31 @@ all on high effort. Think independently first, then discuss,
 and give me one conclusion and a plan.
 ```
 
-## 3. Write it down
+## 3. What do I need to build?
+
+I’m trying [stand-on-shoulders](skills/explore/stand-on-shoulders/SKILL.md) before starting a feature. Call it manually and it picks a depth based on the question. Say quick for a shortlist or deep to check how much of the strongest candidates you can actually use.
+
+```text
+Use stand-on-shoulders to research group reminder tools.
+We only want to remind people who haven’t submitted. How far can existing tools get us?
+```
+
+Both modes can run up to 8 subagents at once. Research can take several batches, which adds to quota usage.
+
+Suppose I wanted each group to pick its own reminder time. The tool I found only supports one schedule, so I planned to write my own. Then everyone agreed on a reminder the day before the deadline. Do I still need to build a scheduler?
+
+I ask the AI to revisit the option we ruled out, using **what we need today**.
+
+```text
+Which requirement ruled this out? Do we still need it for the first version?
+Try the existing tool with two test accounts. One has submitted, one hasn't.
+What works out of the box? What needs a setting changed? What needs code?
+Keep test results separate from guesses.
+```
+
+If both accounts get a reminder, the next question is whether the tool can send to a list. If it can, all I might need to write is a small script that picks the recipients.
+
+## 4. Write it down
 
 Once the plan is settled, I write it up as a spec with [OpenSpec](skills/dev/openspec-workflow/SKILL.md) before any building starts. Whoever builds it and whoever checks it both work from the same spec.
 
@@ -56,7 +80,7 @@ Put what you decide in the project's `AGENTS.md`, so every AI after this follows
 
 A few lines are enough. Only fix the things that are hard to change later. There is no code yet, so detailed rules are mostly guesses, and the AI will cling to the wrong ones. Fill in the rest after the first feature is done, using [agents-md](https://github.com/getsentry/skills/tree/main/skills/agents-md) to base it on the real code. Read it yourself when you do, so messy code doesn't get written down as a rule.
 
-## 4. Build it
+## 5. Build it
 
 I use orchestration in [Orca](tools/orca.en.md): a strong model leads, splits up the work, and hands it to several fast, cheap models at once.
 
@@ -65,13 +89,13 @@ Let's start. You're the lead. Use orchestration to run a few Gemini Helium (high
 in parallel to build it, then have Claude Opus review at the end.
 ```
 
-## 5. Check it
+## 6. Check it
 
 The model that reviews is **not from the same company** as the one that wrote the code, and it only looks, never edits. Problems go back to be fixed, then it checks again.
 
 Even when every test passes, a review can still find problems. Sometimes the test itself is wrong and takes the wrong result as the right answer. **Passing tests doesn't mean it's right.**
 
-At the end I always try it myself.
+At the end I always try it myself. Clicking “Send now” only tells me the tool can send a message. I wait for a scheduled reminder and check both accounts to see who got it and who didn't.
 
 **When there's a bug, don't let the AI jump straight to fixing it.** Use [diagnosing-bugs](skills/dev/diagnosing-bugs/SKILL.md): first find a reliable way to reproduce it, then guess at the cause. If the same approach has failed twice, switch to [principle-attack-the-premise](skills/dev/principle-attack-the-premise/SKILL.md) and check whether the starting assumption was wrong.
 
@@ -100,7 +124,15 @@ It commits after every finished step, so there's always a way back if things go 
 
 AI works fast, and I easily lose track. Then I use [hold-on](skills/dev/hold-on/SKILL.md) to make it stop and explain what it did, why each thing was needed, and where we are now.
 
-If it can't explain why something was needed, it has probably gone off track.
+When I'm tempted to start over, I ask it this first.
+
+```text
+Don't change anything yet. Compare the original goal with what we need
+for the first version now. What code can we reuse? What only exists for
+requirements we dropped? Who's still working on the old plan?
+```
+
+If I change direction, I wrap up the old tasks, save a version I can roll back to, and update the spec. For questions that can wait, I write down what would make me revisit them.
 
 ## The models I use now
 
