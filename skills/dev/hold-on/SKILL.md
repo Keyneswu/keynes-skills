@@ -1,23 +1,21 @@
 ---
 name: hold-on
-description: 停下来，用大白话说清做了什么、为什么做、现在到哪了。
+description: Use when the user has lost track of progress, questions the current direction, or wants to pause for a status check.
 disable-model-invocation: true
 ---
 
-# 等一下
+# Hold On
 
-用户跟不上了。先停手，让用户重新看清全局。
+Stop working so the user can catch up. Keep this turn read-only. Write no code and dispatch no new tasks. Identify any background work still running and leave it alone unless asked to stop it.
 
-这一轮只看不改：不写代码，不派新任务。已经在后台跑的，说明是什么，不要擅自停掉。
+1. Review the conversation, plan, and Git history for the original goal and the scope the user most recently confirmed. Check actual changes against reported progress. Distinguish canceled requirements from deferred ones and open questions.
+2. Report in plain language, using the user's language.
+   - **Goal** — One sentence.
+   - **Work so far** — Pair each change with its reason. Group small steps into at most seven lines.
+   - **Status** — Separate verified work, work written but unverified, and remaining tasks. For OpenSpec projects, run `openspec list` and name completed changes awaiting archival.
+   - **Possible drift** — Flag work outside the goal, work you cannot justify, and work the user never requested. Say if there is none.
+   - **If reconsidering the direction** — Check whether each reason for rejecting an alternative still holds. Identify reusable work, work that only serves old requirements, and tasks still following the old plan. Label unknowns and propose the smallest useful check. Wait for the user's decision before running it.
+   - **Decisions** — Give a recommendation for each choice the user needs to make. Say if none remain.
+3. Stop and wait for the user to continue, adjust course, or roll back.
 
-1. 翻对话、计划和 git 记录，找出最初的目标和用户最近确认的范围。用实际改动核对进度。区分已取消、暂缓和仍在讨论的要求。
-2. 用大白话告诉用户：
-   - **目标**：一句话。
-   - **做了什么**：每件事一行，写清“做了什么 → 为什么要做”。合并琐碎的步骤，最多 7 行。
-   - **现在到哪了**：哪些验证过，哪些只是写完了，还剩什么。项目用了 OpenSpec 的话，运行 `openspec list`，列出做完却没归档的变更。
-   - **可能走偏的地方**：和目标对不上、说不清原因、或用户没要求就做了的事。没有就说没有。
-   - **如果正在考虑换方向**：指出当初排除其他方案的理由，逐条核对现在是否还成立。举出能复用的部分、只服务于旧要求的部分，以及还在按旧方案进行的任务。证据不足就标明未知，建议一个最小验证办法，留到用户决定后再做。
-   - **要用户决定的**：每件事附上你的建议。没有就说没有。
-3. 停下，等用户说继续、调整还是撤回。
-
-不替自己辩护。说不清为什么要做的事，直接承认。
+Avoid defending past choices. Admit when you cannot explain why you did something.

@@ -1,5 +1,5 @@
 interface:
   display_name: "Hold On"
-  short_description: "停下来，说清做了什么、为什么做"
+  short_description: "Pause and explain progress, decisions, and possible drift"
 policy:
   allow_implicit_invocation: false

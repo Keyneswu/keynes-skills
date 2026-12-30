@@ -32,6 +32,7 @@
 | [sharpen](skills/explore/sharpen/SKILL.md) | prompt 写好了，但觉得不够专业 | 补上专业人士会考虑、你没提到的，再重写 prompt。只改 prompt，不执行任务 |
 | [grilling](skills/explore/grilling/SKILL.md) | 有了计划，想看看还有哪里没想到 | 一轮轮追问你，每个问题都附上建议答案，直到没有漏掉的决定 |
 | [stand-on-shoulders](skills/explore/stand-on-shoulders/SKILL.md)（自己写的） | 准备做新功能，想看看别人是怎么做的 | 对照开源项目、论文和工具，建议哪些直接用、哪些扩展、哪些借鉴、哪些自己做 |
+| [second-look](skills/explore/second-look/SKILL.md)（自己写的） | 我心里已经有了答案，担心 AI 只是顺着我说 | 先让几个 AI 在看不到原方案的情况下独立解题，再把原方案放回来对照，看看分歧在哪 |
 | [prototype](skills/explore/prototype/SKILL.md) | 光靠讨论定不下来，想先看到样子 | 做一个用完就扔的小样：界面给你几种不同的布局，逻辑给你一个能点的网页 |
 
 ### 学习：为了做事，先弄懂
@@ -53,7 +54,7 @@
 | [sleep-time](skills/dev/sleep-time/SKILL.md)（自己写的） | 要去睡觉，想让 AI 继续做 | 先把问题一次问完，再做到约定的地方，最后留一份交代 |
 | [swarm](skills/dev/swarm/SKILL.md) | 活很多，而且能分开做 | 分给多个 AI 并行做，最后汇总成一份报告 |
 
-arena、interrogate、swarm 和 stand-on-shoulders 可能会同时启动多个 AI，用量会明显增加，小事不值得用。几个 AI 意见一致，也不等于答案就对，还是要看证据。
+arena、interrogate、swarm、stand-on-shoulders 和 second-look 可能会同时启动多个 AI，用量会明显增加，小事不值得用。几个 AI 意见一致，也不等于答案就对，还是要看证据。
 
 ## 安装
 
@@ -93,7 +94,7 @@ arena、interrogate、swarm 和 stand-on-shoulders 可能会同时启动多个 A
 
 ## 出处和更新
 
-stand-on-shoulders、learn-by-task、openspec-workflow、hold-on 和 sleep-time 是我自己写的，其余的来自两位作者，都是 MIT 许可证，原许可证放在各自的文件夹里：
+stand-on-shoulders、second-look、learn-by-task、openspec-workflow、hold-on 和 sleep-time 是我自己写的，其余的来自两位作者，都是 MIT 许可证，原许可证放在各自的文件夹里：
 
 - Lauren Tan（poteto）的 [pstack](https://github.com/cursor/plugins/tree/main/pstack)：in-your-own-words、reframe、sharpen、principle-attack-the-premise、arena、interrogate、swarm。
 - Matt Pocock 的 [skills](https://github.com/mattpocock/skills)：grilling、prototype、diagnosing-bugs。

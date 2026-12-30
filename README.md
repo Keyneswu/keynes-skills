@@ -32,6 +32,7 @@ All of these are **on trial**: they feel right to me, but I haven't used them en
 | [sharpen](skills/explore/sharpen/SKILL.md) | You wrote a prompt but it doesn't feel professional | Adds what a professional would consider and you didn't mention, then rewrites the prompt. It only edits the prompt and doesn't do the task |
 | [grilling](skills/explore/grilling/SKILL.md) | You have a plan and want to find what you missed | Questions you round after round, with a suggested answer each time, until no decision is left out |
 | [stand-on-shoulders](skills/explore/stand-on-shoulders/SKILL.md) (my own) | You’re about to build a feature and want to see how others solved it | Compares projects, papers and tools to suggest what to use, extend, learn from or build yourself |
+| [second-look](skills/explore/second-look/SKILL.md) (my own) | You already favor a solution and worry the AI is following your lead | Agents tackle the problem without seeing your proposal, then compare it with their own and explain where they disagree |
 | [prototype](skills/explore/prototype/SKILL.md) | Talking won't settle it and you want to see it first | Makes a throwaway sample: a few different layouts for an interface, or a clickable page for logic |
 
 ### Learn: understand it so you can do it
@@ -53,7 +54,7 @@ All of these are **on trial**: they feel right to me, but I haven't used them en
 | [sleep-time](skills/dev/sleep-time/SKILL.md) (my own) | You're going to sleep and want the AI to continue | Asks all its questions at once, works up to the agreed point, then leaves a report |
 | [swarm](skills/dev/swarm/SKILL.md) | There's a lot of work and it can be split | Several AIs work in parallel, then everything is combined into one report |
 
-arena, interrogate, swarm and stand-on-shoulders can start several AIs at once and use noticeably more quota, so they aren't worth it for small things. And several AIs agreeing doesn't make an answer right. Look at the evidence.
+arena, interrogate, swarm, stand-on-shoulders and second-look can start several AIs at once and use noticeably more quota, so they aren't worth it for small things. And several AIs agreeing doesn't make an answer right. Look at the evidence.
 
 ## Install
 
@@ -93,7 +94,7 @@ Install these from their authors:
 
 ## Credits and updates
 
-I wrote stand-on-shoulders, learn-by-task, openspec-workflow, hold-on and sleep-time. The rest come from two authors, all under the MIT license, with the original license in each folder:
+I wrote stand-on-shoulders, second-look, learn-by-task, openspec-workflow, hold-on and sleep-time. The rest come from two authors, all under the MIT license, with the original license in each folder:
 
 - Lauren Tan (poteto), [pstack](https://github.com/cursor/plugins/tree/main/pstack): in-your-own-words, reframe, sharpen, principle-attack-the-premise, arena, interrogate, swarm.
 - Matt Pocock, [skills](https://github.com/mattpocock/skills): grilling, prototype, diagnosing-bugs.

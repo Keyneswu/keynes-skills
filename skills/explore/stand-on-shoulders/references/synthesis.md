@@ -1,20 +1,20 @@
-# 按模块给建议
+# Recommend by component
 
-| 建议 | 判断依据 |
+| Recommendation | Basis |
 |---|---|
-| Adopt · 直接用 | 现有能力或普通配置满足要求 |
-| Extend · 扩展 | 有可复用主体，能说清缺口、扩展点和维护代价 |
-| Learn · 借鉴 | 方法有价值，现有实现不适合直接接入 |
-| Build · 自研 | 关键需求明确，已检查的候选有具体阻碍，能划出最小自研范围 |
+| Adopt | Existing behavior or ordinary configuration meets the need |
+| Extend | A reusable core exists. Identify the gap, extension point, and maintenance cost |
+| Learn | The approach transfers even though the implementation does not fit |
+| Build | A clear requirement blocks the options checked. Define the smallest custom component |
 
-Quick 给出短名单、可能采用的方式和最值得确认的问题。Deep 按模块列出建议、证据、还要做什么、什么发现会改变建议。存在多个候选时再加能力对照表。证据不足的模块可以暂不下结论。
+Quick gives a shortlist, possible reuse, and the most important open question. Deep lists each recommendation, evidence, remaining work, and what would change the advice. Compare capabilities in a table when several candidates remain. Leave decisions open when evidence falls short.
 
-### 虚构示例 · 离线笔记搜索
+## Fictional example — Offline note search
 
-假设组件支持本地全文索引，示例中能按文档删除，但没有说明删除后旧摘要是否仍会出现。
+A component indexes text locally. Its example deletes individual documents but leaves it unclear whether stale snippets can still appear.
 
-| 模块 | 建议 | 理由与下一步 |
+| Component | Recommendation | Reason and next step |
 |---|---|---|
-| 全文索引 | Adopt 候选 | 可本地运行，先核对目标设备的索引大小 |
-| 笔记变更同步 | Extend | 复用现有变更事件，把笔记编号映射到索引文档 |
-| 删除后的旧摘要 | 暂定 | 离线删除带唯一关键词的笔记，重启后搜索。若仍返回旧摘要，先定位缓存或索引残留，再决定改哪一层 |
+| Index | Consider adopting | Runs locally. Check index size on target devices |
+| Update sync | Extend | Reuse change events to map note IDs to indexed documents |
+| Stale snippets | Open | Delete a uniquely searchable note offline. Restart and search. If a snippet survives, isolate cache versus index residue before changing either |

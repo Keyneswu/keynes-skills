@@ -36,6 +36,15 @@ export const scenes: Record<string, (t: (zh: string, en: string) => string) => s
     box(14, 12 + 46 * k, 86, 32, 'in', k) + text(57, 33 + 46 * k, label, 'in', k)
     + path(`M100 ${28 + 46 * k}L151 74`, 'draw', 3 + k * .3)).join('')
     + arrow(151, 74, 33, 4) + box(192, 49, 116, 50, 'chosen', 5) + text(250, 79, t('能复用吗？', 'Reuse?'), 'in', 5),
+  'second-look': (t) => text(76, 22, t('各自想', 'Think alone'))
+    + ['A', 'B', 'C'].map((label, k) => {
+      const x = 12 + k * 46;
+      return box(x, 36, 36, 40, 'in', k) + text(x + 18, 61, label, 'in big', k)
+        + path(`M${x + 18} 76V90H162V74`, 'draw', 3);
+    }).join('')
+    + box(44, 105, 96, 32, 'chosen', 4) + text(92, 126, t('原方案', 'Original'), 'in', 4)
+    + path('M140 121H162V74', 'draw strong', 5) + arrow(162, 74, 32, 6)
+    + box(204, 51, 106, 46, 'pick', 7) + text(257, 79, t('对照评审', 'Compare'), 'on-pick', 7),
   prototype: () => [0, 1, 2].map((k) => { const x = 20 + k * 98, p = k === 1; const c = p ? 'in' : 'in fade-late'; return box(x, 26, 84, 98, p ? 'in chosen' : c, k) + (k === 0 ? box(x + 10, 36, 64, 20, c, k, 2) + box(x + 10, 64, 28, 50, c, k, 2) + box(x + 46, 64, 28, 50, c, k, 2) : k === 1 ? box(x + 10, 36, 20, 78, c, k, 2) + box(x + 38, 36, 36, 34, c, k, 2) + box(x + 38, 78, 36, 36, c, k, 2) : box(x + 10, 36, 64, 46, c, k, 2) + box(x + 10, 90, 64, 24, c, k, 2)); }).join('') + ok(159, 14, 5),
   'learn-by-task': (t) => box(24, 16, 148, 118) + rows(38, 29, [90, 112], 15, 'row') + rows(38, 102, [104, 70], 16, 'row') + box(32, 56, 132, 32, 'in chosen', 2, 4) + rows(42, 66, [96, 78], 13, 'row strongrow') + arrow(176, 72, 24, 3) + text(208, 68, t('只讲这两行', 'Just these'), 'in', 4, 'start') + text(208, 86, t('其他先不管', 'two lines'), 'in', 4, 'start'),
   'openspec-workflow': (t) => [t('写规格', 'Spec'), t('做', 'Build'), t('核对', 'Verify'), t('归档', 'Archive')].map((s, k) => dot(46 + k * 76, 62, 14, 'node') + dot(46 + k * 76, 62, 8, 'solid in', k * 1.5) + text(46 + k * 76, 100, s) + (k < 3 ? path(`M${62 + k * 76} 62h44`, 'draw', .8 + k * 1.5) : '')).join(''),

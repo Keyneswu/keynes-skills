@@ -1,40 +1,35 @@
 ---
 name: sleep-time
-description: 用户要离开一段时间，先把问题一次问完，再自己做到约定的地方，最后留一份交代。
+description: Use when the user is about to leave and wants work to continue unattended until an agreed stopping point.
 disable-model-invocation: true
 ---
 
-# 睡觉时间
+# Sleep Time
 
-用户要离开了，中途没人回答问题。先问清楚，再放手做。
+While the user is away, assume they cannot answer questions. Agree on the scope before starting. Use the user's language throughout.
 
-## 用户离开前
+## Before the user leaves
 
-先看项目现状，再一次问完所有会卡住你的问题，每个都附上建议答案。已经知道的不问。至少要弄清：
+Inspect the project first. Ask all unresolved blocking questions in one message, with a suggested answer for each. Skip anything already settled. Cover at least these points.
 
-- **做到哪里为止**：怎样算做完，怎么验证。
-- **哪些不能碰**。
-- **额度用完了怎么办**：换什么继续，还是停下。
+- What counts as done, and how will you verify it?
+- What must stay untouched?
+- If quota runs out, which fallback should you use, or should you stop?
 
-同时提醒用户检查两件事：电脑不会休眠，权限设置不会让你卡在等待确认上。
+Remind the user to check that the computer will stay awake and that permission prompts will not block unattended work.
 
-用几行话复述约定，等用户说开始。
+Recap the agreement in a few lines. Wait for the user to say go.
 
-## 用户离开后
+## While the user is away
 
-- 在单独的分支上做。每完成一步、验证通过，就 commit 一次，方便退回。
-- 遇到要用户决定的事，记下来，先做别的。不要替用户决定，也不要为此停下全部工作。
-- 同一个思路失败两次，就停下来检查前提，不要一直试。
-- 没有事先得到允许，不做收不回来的事：推送、发布、部署、删数据、花钱、给别人发消息。
-- 做到约定的地方就停，不自己加活。剩下的事全都卡住了，也停。
+- Work on a separate branch. Commit each completed step once it passes verification so it can be rolled back.
+- Record decisions that need the user and move on to independent work. Leave those decisions to the user.
+- If the same approach fails twice, stop retrying and check its premise.
+- Require prior permission to push, publish, deploy, delete data, spend money, message other people, or take other irreversible actions.
+- Stop at the agreed boundary or when all remaining work is blocked. Stay within scope.
 
-## 用户回来时
+## When the user returns
 
-留一份简短的交代：
+Leave a brief handoff covering what you completed and how you verified it, what remains and why it is blocked, pending decisions with recommendations, the first commit to review, and how to roll back.
 
-- 做完了什么，怎么验证的。
-- 没做完什么，卡在哪里。
-- 等用户决定的事，附上建议。
-- 从哪个 commit 开始看，怎么退回。
-
-没验证的就说没验证，失败了就说失败。
+Call out failures and unverified work explicitly.

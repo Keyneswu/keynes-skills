@@ -1,9 +1,9 @@
-# 核对证据
+# Check the evidence
 
-先给建议，再给依据。只引用实际打开过的来源，关键判断尽量定位到版本、代码文件、论文表格或文档小节。区分材料声称、源码可见、实验测得和推断。仅看摘要或 README 时明确说明。
+Lead with advice, then support it. Cite only material actually opened. Link to the relevant version, source file and commit, table, or documentation section. Distinguish published claims, code observations, measurements, and inferences. Disclose abstract-only or README-only screening.
 
-Deep 对影响选择的结论尽量找两个独立来源。转载同一份材料只算一次。只有单一来源时标明证据范围，存在冲突时列明双方和可能的版本、场景或评测差异。无法访问的资料列为缺口。
+In Deep, seek two independent sources for decisive claims. Count syndications once. Explain the limits of single-source evidence. Report conflicting views and possible differences in versions, circumstances, or methods. List inaccessible material as a gap. Offline, report only locally verifiable findings.
 
-对推荐方案主动找反例。查失败报告对应的版本和修复记录，区分仍存在的限制与已解决的问题。论文指标只在相近任务、数据和评测条件下比较。引用原文链接，代码优先定位到具体提交。无法联网时只报告本地能证实的内容。
+Seek counterexamples. Check affected versions and fixes before treating a reported failure as current. Compare paper metrics only across similar tasks, datasets, and evaluation conditions.
 
-复核关键结论时，说明什么证据会推翻它。例如，要确认工具支持离线使用，先查文档中的联网要求，再检查关键路径有没有远程调用。未实际断网测试就明确说尚未实测。
+State what would overturn a key finding. For offline support, check documented network requirements and trace remote calls on the critical path. If no disconnected test was run, say so.

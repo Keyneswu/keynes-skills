@@ -1,5 +1,5 @@
 interface:
   display_name: "Sleep Time"
-  short_description: "先问完问题，再自己做到约定的地方"
+  short_description: "Agree on limits for unattended work and leave a handoff"
 policy:
   allow_implicit_invocation: false

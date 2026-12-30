@@ -42,6 +42,16 @@ remind only people who haven't submitted? That's a requirement.
 Don't pick a winner by vote.
 ```
 
+But by asking about a calendar and a bot, I’ve already narrowed the options. What if the submission form itself can send reminders?
+
+I’m trying [second-look](skills/explore/second-look/SKILL.md) for this. I call it manually. Each agent works out a solution independently. My proposal enters the comparison only after the first round is in.
+
+```text
+Use second-look to rethink this. Our group submits work every week.
+One day before the deadline, remind only people who haven’t submitted.
+Keep my preferred solution out of the first round. Which assumption should we test first?
+```
+
 ## 3. What do I need to build?
 
 I’m trying [stand-on-shoulders](skills/explore/stand-on-shoulders/SKILL.md) before starting a feature. Call it manually and it picks a depth based on the question. Say quick for a shortlist or deep to check how much of the strongest candidates you can actually use.

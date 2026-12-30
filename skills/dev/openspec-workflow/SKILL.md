@@ -1,62 +1,56 @@
 ---
 name: openspec-workflow
-description: 用 OpenSpec 做规格驱动开发（Spec Driven Development）：判断一件事值不值得先写规格，说明现在该用哪个命令、该检查什么。用户想用 OpenSpec、问怎么用、或想先定好需求再让 AI 写代码时使用。
+description: Use when the user asks about OpenSpec, needs help with a spec-driven change, or wants to agree on requirements before coding.
 ---
 
-# OpenSpec 工作流
+# OpenSpec Workflow
 
-规格驱动开发：**先和 AI 说好要做成什么样，写成文件，再写代码。**
+Agree on the intended behavior, write it down, then implement it. Explain each step in the user's language.
 
-好处：
+- Written requirements survive a new chat.
+- Misunderstandings cost less to fix before implementation.
+- Scenarios describe what should happen under specific conditions, so users can check them without reading code.
+- The record preserves what changed and why.
 
-- 需求在文件里，不会随聊天记录丢失，换个会话也能接着做。
-- 写代码前就能发现 AI 理解错了，改文字比改代码便宜。
-- 规格写的是“什么情况下，应该发生什么”，不懂代码也能判断对不对。
-- 做完有据可查：为什么改、改了什么。
+## Decide whether to use a spec
 
-## 先判断值不值得用
+Use one for new features, behavior changes, or work spanning multiple sessions. Handle typos, small bugs, and one-off scripts directly.
 
-- **适合**：新功能、行为会变的改动、要分几次做完的事。
-- **不必**：改错字、小 bug、一次性脚本。直接做。
+## Walk through the four stages
 
-## 常用的四步
-
-| 步骤 | 做什么 | 用户要看什么 |
+| Stage | Work | What the user should check |
 |---|---|---|
-| explore（可选） | 想法还模糊时，先讨论，不写代码 | 方向是不是自己要的 |
-| propose | 生成提案、规格、设计和任务清单 | **最重要的一步**：范围对不对，规格里的场景有没有漏 |
-| apply | 按任务清单写代码 | 照着规格里的场景实际试一遍 |
-| archive | 把这次的规格并入总规格，变更归档 | 确认真的做完了再归档 |
+| explore (optional) | Discuss a vague idea without writing code | Does the direction fit? |
+| propose | Draft the proposal, specs, design, and task list | **Most important review** — Is the scope right? Are scenarios missing? |
+| apply | Implement the task list | Try the scenarios in the spec |
+| archive | Merge the change into the main specs and archive it | Confirm completion first |
 
-## 别忘了归档
+## Remember to archive
 
-总规格（`openspec/specs/`）记录系统现在是什么样，**只有归档才会更新它**。一直不归档，总规格就是空的或过时的，后面的 AI 会照着旧信息做事。
+The main specs in `openspec/specs/` describe the current system. In this workflow, archiving updates them. Leaving changes unarchived can leave future agents with empty or stale specs.
 
-用户很容易忘，所以由你来提醒。在这三个时候运行 `openspec list`，看有没有做完却没归档的变更：
+Run `openspec list` when starting OpenSpec work, after completing all tasks in a change, and before proposing another change. Look for completed changes awaiting archival.
 
-- 开始 OpenSpec 相关的工作时
-- 一个变更的任务全部做完时
-- 提出新变更之前
+Report their count and names. Recommend archiving them before proceeding. Verify actual behavior even when every task is checked off. Obtain the user's agreement before archiving. Process a backlog one change at a time, earliest completion first, since later changes may revise earlier specs.
 
-有的话，先告诉用户有几个、是哪些，建议归档后再继续。任务打了勾不等于验证过，归档前先确认真的能用。积压了好几个，就按完成的先后，从最早的开始一个个归档，因为后面的可能改了前面的规格。用户同意后再归档。
-
-项目的 `AGENTS.md` 或 `CLAUDE.md` 里没写归档规则时，建议用户加上这一句，这样不用这个 skill 时 AI 也会记得：
+If the project's `AGENTS.md` or `CLAUDE.md` lacks an archive rule, suggest adding this reminder so it applies outside this skill too.
 
 ```text
-OpenSpec 变更做完并验证后，提醒我归档。提出新变更前，先用 openspec list 检查有没有做完却没归档的。
+After completing and verifying an OpenSpec change, remind me to archive it.
+Before proposing a new change, run openspec list to check for completed changes awaiting archival.
 ```
 
-## 中途要改
+## Handle changes midstream
 
-中途发现计划不对，先改规格，再继续写代码。目标变了，就另开一个变更。
+If the plan turns out to be wrong, update the spec before continuing implementation. Start a separate change if the goal changes.
 
-## 怎么带用户走
+## Guide the user
 
-1. 运行 `openspec --version` 和 `openspec list`，看装没装、项目有没有初始化、有没有做到一半的变更。
-2. 没装或没初始化，先问用户，同意后再装或运行 `openspec init`。2.x 的 `init` 可能把 skill 装到用户目录，影响所有项目，要先说明。
-3. 告诉用户现在在哪一步、下一步用什么命令。命令名以项目里实际装的为准：
-   - 1.x：`/opsx:explore`、`/opsx:propose`、`/opsx:apply`、`/opsx:archive`
-   - 2.x：`/openspec-explore`、`/openspec-propose`、`/openspec-apply-change`、`/openspec-archive-change`
-4. propose 之后停下来，用几句大白话说明要做什么、不做什么、哪里拿不准，等用户同意再 apply。
+1. Run `openspec --version` and `openspec list` to check installation, project initialization, and work in progress.
+2. Ask before installing OpenSpec or running `openspec init`. Explain first that 2.x initialization may install skills in the user directory, affecting every project.
+3. State the current stage and next command. Follow the commands actually installed in this project.
+   - 1.x — `/opsx:explore`, `/opsx:propose`, `/opsx:apply`, `/opsx:archive`
+   - 2.x — `/openspec-explore`, `/openspec-propose`, `/openspec-apply-change`, `/openspec-archive-change`
+4. Pause after the proposal. Summarize in plain language what is in scope, what is out, and what remains uncertain. Wait for approval before applying.
 
-每一步的具体做法由 OpenSpec 自带的 skill 负责，这里不重复。其他用法见[官方文档](https://openspec.dev/docs)。
+Use the bundled OpenSpec skills for each stage's detailed procedure. See the [official documentation](https://openspec.dev/docs) for other workflows.

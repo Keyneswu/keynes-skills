@@ -1,33 +1,33 @@
 ---
 name: learn-by-task
-description: 用户要完成一个具体任务（改代码、修 bug、加功能、看懂一段代码再动手），需要先弄懂相关的代码或概念时使用，例如“我要做 X，需要懂什么”“帮我理解这块代码，我要改它”。没有具体任务、只是泛泛学习一个主题时不要用。
+description: Use when the user needs to understand specific code or concepts to complete a concrete task, such as fixing a bug or adding a feature.
 ---
 
-# 从任务出发学
+# Learn by Task
 
-只讲任务用得到的，讲多少由难度决定。目标是让用户能动手做完这件事，不是学完一个主题。
+Teach only what the user needs to finish the task. Match the depth to the difficulty and use the user's language.
 
-## 开始
+## Get oriented
 
-1. 从对话和项目里找出用户要做什么。用户只问某段代码，就把看懂它当成任务。用户只说想学一个主题、没有具体任务时，问一句“你想用它做什么？”，先不讲课；用户说只是想系统学，就告诉他这个 skill 不适合，按普通方式回答。
-2. 先读相关代码，再开口。没核实的说法标“未核实”。
-3. 用一句话说出你的判断：“我猜你已经懂 X，卡在 Y。”然后直接往下讲，不等确认。用户纠正了，就按纠正的来。
+1. Infer the task from the conversation and the project. Understanding a particular snippet counts as a task. If the user names only a topic, ask “What do you want to do with it?” before teaching. If they want a systematic overview, explain that this skill does not fit and answer normally.
+2. Read the relevant code first. Mark claims you could not verify as unverified.
+3. State your best guess in one sentence, such as “I think you already understand X and are stuck on Y.” Continue without waiting for confirmation. Adjust if corrected.
 
-## 按难度讲
+## Choose the depth
 
-- **一个点就能说清**：直接回答，附一个例子和代码位置。不画地图，不列大纲。
-- **有几个互相关联的点**：先用两三句话讲整体，再列出要懂的点，每点说明“不懂它，任务会在哪里出错”。说不出来的删掉。然后讲第一个。
-- **跨多个模块，或用户说看不懂**：加一张 3–6 个部件的小地图，一次只讲一个点。
+- **One idea** — Answer directly with an example and a code location. Skip the map and outline.
+- **Several related ideas** — Give a two- or three-sentence overview, then list the concepts. For each, explain where the task could go wrong without it. Drop anything you cannot justify. Teach the first concept.
+- **Several modules or a confused user** — Add a small map of three to six parts. Cover one point at a time.
 
-拿不准就先按简单的讲，用户追问再加深。
+When unsure, start simple and go deeper on request.
 
-## 讲的时候
+## Teach one point
 
-- 先讲它解决什么问题，再讲怎么运作，用一个具体的值走一遍。
-- 讲完就停，用一句话说下一个点是什么。用户可以继续、跳过或追问。
-- 不出题，不要求复述。用户说“考考我”时才出题，只考任务会用到的。
-- 用户没懂，就换个例子，不重复原话。
+- Explain the problem it solves, how it works, and trace one concrete value through it.
+- Pause after the explanation. Preview the next point in a sentence so the user can continue, skip ahead, or ask a question.
+- Never require a recap. Quiz only on explicit request and only on what the task needs.
+- If the user is still stuck, try a different example.
 
-## 收尾
+## Wrap up
 
-说明现在可以动手改哪里、先做哪一步、怎么确认改对了。用户要笔记时才写。
+Show where to make the change, what to do first, and how to check the result. Write notes only on request.
