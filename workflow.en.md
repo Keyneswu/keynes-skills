@@ -96,11 +96,13 @@ A few lines are enough. Only fix the things that are hard to change later. There
 
 ## 5. Build it
 
-I use orchestration in [Orca](tools/orca.en.md): a strong model leads, splits up the work, and hands it to several fast, cheap models at once.
+For small changes I let one AI finish the job. When parts can proceed independently, I use orchestration in [Orca](tools/orca.en.md). The lead agent hands off some of the work to other AIs called subagents.
 
 ```text
-Let's start. You're the lead. Use orchestration to run a few Gemini Helium (high)
-in parallel to build it, then have Claude Opus review at the end.
+Tell me what can run in parallel and what has to wait. If splitting the work
+costs more than it saves, do it yourself. Use orchestration to assign
+independent tasks to Gemini Helium (high). Put the pieces together,
+test the whole flow, then ask Claude Opus to review.
 ```
 
 ## 6. Check it
@@ -128,11 +130,54 @@ After an OpenSpec change is done and verified, remind me to archive it.
 Before proposing a new change, run openspec list to check for finished changes that were never archived.
 ```
 
+## When are subagents worth it?
+
+**What would another AI save me from waiting for, or what might it catch that I’d miss?** If I can’t answer either question, I stick with one agent.
+
+Suppose someone gets a reminder after they’ve already submitted. Should I split up the investigation?
+
+- **The cause is unclear.** I ask one agent to trace a single case from submission to delivery. If the recipient list was already stale, changing both filtering and delivery at once could make things worse.
+- **I can separate the problems.** One log shows a stale list. Another shows a message sent twice. I can ask two agents to reproduce one issue each and bring back the steps and evidence.
+- **I’m worried we’ve all made the same assumption.** I give another agent the requirements and logs without sharing our theory. I’m willing to wait longer for a second explanation.
+
+Repeating the background, waiting for replies, resolving conflicting edits, and testing everything together all cost time and quota. If two agents would edit the same code, or one needs an interface the other hasn’t designed yet, I start with one.
+
+**I pick the skill by the result I need.** Usually one is enough.
+
+| What I want to know | Skill | What I get back |
+|---|---|---|
+| How do others handle reminders? | [stand-on-shoulders](skills/explore/stand-on-shoulders/SKILL.md) | Existing tools, ideas to borrow, and what’s left to build |
+| Did I settle on a bot too early? | [second-look](skills/explore/second-look/SKILL.md) | Agents solve the problem before seeing my proposal, then compare assumptions |
+| Can we investigate stale lists and duplicate sends separately? | [dispatching-parallel-agents](https://github.com/obra/superpowers/tree/main/skills/dispatching-parallel-agents) | One agent per independent issue. The lead checks for conflicts and integrates fixes |
+| Did we cover every deadline and time zone? | [swarm](skills/dev/swarm/SKILL.md) | One report with results and gaps. It can also compare attempts at the same task under a rule chosen upfront |
+| Can we try several settings screens and keep one? | [arena](skills/dev/arena/SKILL.md) | One version chosen against shared criteria, improved with ideas from the others |
+| Can anyone still trigger a mistaken reminder? | [interrogate](skills/dev/interrogate/SKILL.md) | Reproducible failures backed by actual runs |
+| How do I assign work to different models in Orca? | [orchestration](tools/orca.en.md) | The lead delegates across sessions, tracks progress, and collects results |
+
+Finally, I ask the lead to **test the whole flow again**. Even if the list and delivery checks both passed, what happens when someone submits a minute before the reminder goes out? I want to know whether they actually get that message.
+
 ## Before letting the AI work alone
 
 Sometimes I let the AI keep going while I sleep. Before I let go, I use [sleep-time](skills/dev/sleep-time/SKILL.md). It asks all its questions at once: where to stop, what not to touch, what to do if the quota runs out.
 
 It commits after every finished step, so there's always a way back if things go off track. When I wake up, it tells me what got done, where it got stuck, and what's waiting for my decision.
+
+## Check in without interrupting
+
+When a task takes a while, I often want to know what the agent is doing without interrupting it. I open a second chat, usually with Claude Opus 5.6 on low reasoning effort, and ask it to read the working agent’s conversation.
+
+```text
+Read the other chat about the reminder tool. Just look. Don’t edit code
+or message the other agent.
+What’s it working on now? What has it verified?
+Does this step still serve the last set of requirements I confirmed?
+If it’s drifting, show me the message or code change that makes you think so.
+Tell me what you can’t see.
+```
+
+Suppose we agreed that every group gets a reminder one day in advance, but the other agent is still working on separate schedules for each group. I can ask a follow-up here first. Did it just mention the idea, or has it started writing the code?
+
+Only if I confirm it’s off track do I go back to the original chat. “For the first version, everyone gets the same one-day reminder. Set group schedules aside and check whether anyone who already submitted still gets a reminder.” Otherwise, I let it keep working.
 
 ## Stop every so often
 
@@ -157,6 +202,7 @@ My setup as of December 2026. Models change quickly, so the roles matter more th
 | Lead, discussion | GPT-6.3 Astra | Strong, good at thinking and splitting up work |
 | Joins the discussion | Claude Opus 5.6 (high) | A view from another company |
 | Writing code | Gemini Helium (high) | Fast and efficient |
+| Checking progress in a second chat | Claude Opus 5.6 (low) | Checks the work against my requirements without interrupting the working agent |
 | Review | Claude Opus 5.6 | Not from the same company as the one writing the code |
 
 This uses a lot of quota. It suits work that's big enough, when you have quota to spare. For small things, one AI is fine.

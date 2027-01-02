@@ -35,4 +35,14 @@ const nav = [{ slug: 'top', text: t.top }, ...headings.filter((h) => h.depth ===
   .flowbox { margin-top: 40px; } .pad { padding: 28px clamp(14px, 3vw, 32px); }
   .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } @media (max-width: 720px) { .two { grid-template-columns: minmax(0, 1fr); } }
   .prose { margin-top: 72px; }
+  @media (max-width: 600px) {
+    /* Keep each question, skill and outcome together on narrow screens. */
+    .prose :global(table:has(td a)) { display: block; }
+    .prose :global(table:has(td a) thead) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    .prose :global(table:has(td a) tbody) { display: block; }
+    .prose :global(table:has(td a) tr) { display: block; padding: 16px 0; border-bottom: 1px solid var(--divider); }
+    .prose :global(table:has(td a) td) { display: block; padding: 0; border: 0; }
+    .prose :global(table:has(td a) td:first-child) { font-weight: 600; }
+    .prose :global(table:has(td a) td + td) { margin-top: 4px; }
+  }
 </style>
